@@ -1,4 +1,7 @@
 
+# NISHAPUR PLUS - Android APK Builder
+# This workflow builds the Android debug APK automatically.
+
 name: Build NISHAPUR PLUS APK
 
 on:
@@ -9,26 +12,32 @@ on:
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      # Download project files
+      - name: Checkout project
         uses: actions/checkout@v4
 
+      # Install Java 17
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
+      # Install Gradle 8.9
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
+      # Build the Android application
       - name: Build APK
         run: gradle assembleDebug
 
+      # Save the generated APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

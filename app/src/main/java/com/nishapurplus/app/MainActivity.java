@@ -54,14 +54,14 @@ public class MainActivity extends Activity {
 
             try {
                 URL url = new URL(
-                    "http://78.154.103.51:12521/health"
+                    "https://nishapur-plus-backend1.onrender.com/health"
                 );
 
                 HttpURLConnection connection =
                     (HttpURLConnection) url.openConnection();
 
-                connection.setConnectTimeout(5000);
-                connection.setReadTimeout(5000);
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(60000);
 
                 online = connection.getResponseCode() == 200;
                 connection.disconnect();
@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
             handler.post(() -> {
                 Toast.makeText(
                     MainActivity.this,
-                    result ? "سرور آنلاین است" : "اتصال به سرور برقرار نشد",
+                    result ? "سرور آنلاین است" : "اتصال با سرور برقرار نشد",
                     Toast.LENGTH_LONG
                 ).show();
             });

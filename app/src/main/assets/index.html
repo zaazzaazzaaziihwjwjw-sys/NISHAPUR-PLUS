@@ -2,58 +2,117 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NISHAPUR PLUS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NISHAPUR PLUS</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            font-family: sans-serif;
-            background: #f3f5f8;
-            color: #17243a;
-            text-align: center;
-        }
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f3f5f8;
+    color: #17243a;
+    text-align: center;
+}
 
-        header {
-            background: #123b70;
-            color: white;
-            padding: 28px 15px;
-        }
+header {
+    background: #123b70;
+    color: white;
+    padding: 25px 15px;
+}
 
-        h1 {
-            font-size: 30px;
-        }
+h1 {
+    font-size: 30px;
+}
 
-        main {
-            padding: 20px 15px;
-        }
+main {
+    padding: 15px;
+    max-width: 550px;
+    margin: auto;
+}
 
-        .card {
-            background: white;
-            padding: 22px;
-            margin: 15px 0;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
+.card {
+    background: white;
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
 
-        #server-status {
-            font-weight: bold;
-            color: #777;
-        }
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #ccd3df;
+    border-radius: 9px;
+    font-size: 15px;
+    text-align: right;
+}
 
-        .online {
-            color: #16834a !important;
-        }
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 9px;
+    background: #123b70;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-        .offline {
-            color: #c62828 !important;
-        }
-    </style>
+button.secondary {
+    background: #64748b;
+}
+
+button.danger {
+    background: #c62828;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+#server-status {
+    font-weight: bold;
+    color: #777;
+}
+
+.online {
+    color: #16834a !important;
+}
+
+.offline {
+    color: #c62828 !important;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none;
+}
+
+.account-info {
+    background: #eef5ff;
+    padding: 14px;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+footer {
+    color: #777;
+    font-size: 12px;
+    padding: 20px;
+}
+</style>
 </head>
 
 <body>
@@ -73,6 +132,64 @@
     <div class="card">
         <h3>وضعیت سرور</h3>
         <p id="server-status">در حال بررسی اتصال...</p>
+        <button class="secondary" onclick="checkServer()">
+            بررسی مجدد سرور
+        </button>
+    </div>
+
+    <div class="card" id="auth-card">
+        <h3>حساب کاربری</h3>
+
+        <div id="auth-form">
+
+            <input
+                id="username"
+                type="text"
+                placeholder="نام کاربری"
+                autocomplete="username"
+                maxlength="24"
+            >
+
+            <input
+                id="password"
+                type="password"
+                placeholder="رمز عبور"
+                autocomplete="current-password"
+                maxlength="128"
+            >
+
+            <button id="login-btn" onclick="login()">
+                ورود به حساب
+            </button>
+
+            <button id="register-btn" class="secondary"
+                onclick="register()">
+                ایجاد حساب جدید
+            </button>
+
+            <p id="auth-message" class="message"></p>
+
+        </div>
+
+        <div id="account-panel" class="hidden">
+
+            <div class="account-info">
+                <h3>ورود موفقیت‌آمیز بود</h3>
+                <p id="account-username"></p>
+                <p id="account-id"></p>
+            </div>
+
+            <button class="secondary" onclick="verifyAccount()">
+                بررسی اعتبار حساب
+            </button>
+
+            <button class="danger" onclick="logout()">
+                خروج از حساب
+            </button>
+
+            <p id="account-message" class="message"></p>
+
+        </div>
     </div>
 
     <div class="card">
@@ -92,43 +209,331 @@
 
 </main>
 
+<footer>
+    NISHAPUR PLUS
+</footer>
+
 <script>
+
 const SERVER_URL =
     "https://nishapur-plus-backend1.onrender.com";
 
+const TOKEN_KEY = "nishapur_session_token";
+
+function getToken() {
+    return sessionStorage.getItem(TOKEN_KEY);
+}
+
+function saveToken(token) {
+    sessionStorage.setItem(TOKEN_KEY, token);
+}
+
+function clearToken() {
+    sessionStorage.removeItem(TOKEN_KEY);
+}
+
+function showMessage(id, message, success = false) {
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.style.color = success ? "#16834a" : "#c62828";
+}
+
+async function apiRequest(path, options = {}) {
+
+    const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+    };
+
+    const response = await fetch(
+        SERVER_URL + path,
+        {
+            ...options,
+            headers
+        }
+    );
+
+    const text = await response.text();
+
+    let data = {};
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        throw new Error("پاسخ سرور قابل خواندن نیست");
+    }
+
+    if (!response.ok) {
+        const detail = data.detail;
+
+        throw new Error(
+            typeof detail === "string"
+                ? detail
+                : "خطای سرور: " + response.status
+        );
+    }
+
+    return data;
+}
+
+
+// SERVER STATUS
+
 async function checkServer() {
+
     const status = document.getElementById("server-status");
 
-    status.textContent = "در حال اتصال به سرور...";
+    status.textContent = "در حال اتصال...";
     status.className = "";
 
     try {
-        const response = await fetch(
-            SERVER_URL + "/health"
-        );
 
-        if (!response.ok) {
-            throw new Error("Server error");
-        }
-
-        const data = await response.json();
+        const data = await apiRequest("/health");
 
         if (data.status !== "healthy") {
-            throw new Error("Invalid response");
+            throw new Error("پاسخ نامعتبر سرور");
         }
 
         status.textContent = "سرور آنلاین است";
         status.className = "online";
 
     } catch (error) {
+
         status.textContent = "اتصال به سرور برقرار نشد";
         status.className = "offline";
 
-        console.error("Server connection error:", error);
+        console.error("Server error:", error.message);
     }
 }
 
-checkServer();
+
+// REGISTER
+
+async function register() {
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    if (!username || !password) {
+        showMessage("auth-message", "نام کاربری و رمز عبور را وارد کنید");
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+        showMessage(
+            "auth-message",
+            "نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا _ باشد"
+        );
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage(
+            "auth-message",
+            "رمز عبور باید حداقل ۸ کاراکتر باشد"
+        );
+        return;
+    }
+
+    setButtonsDisabled(true);
+
+    try {
+
+        const data = await apiRequest(
+            "/api/auth/register",
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    username,
+                    password
+                })
+            }
+        );
+
+        showMessage(
+            "auth-message",
+            "ثبت‌نام موفق بود! اکنون وارد حساب شوید.",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(
+            "auth-message",
+            "ثبت‌نام ناموفق: " + error.message
+        );
+
+    } finally {
+        setButtonsDisabled(false);
+    }
+}
+
+
+// LOGIN
+
+async function login() {
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    if (!username || !password) {
+        showMessage("auth-message", "اطلاعات ورود را وارد کنید");
+        return;
+    }
+
+    setButtonsDisabled(true);
+
+    try {
+
+        const data = await apiRequest(
+            "/api/auth/login",
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    username,
+                    password
+                })
+            }
+        );
+
+        if (!data.access_token) {
+            throw new Error("توکن ورود از سرور دریافت نشد");
+        }
+
+        saveToken(data.access_token);
+
+        document.getElementById("password").value = "";
+
+        await verifyAccount();
+
+    } catch (error) {
+
+        clearToken();
+
+        showMessage(
+            "auth-message",
+            "ورود ناموفق: " + error.message
+        );
+
+    } finally {
+        setButtonsDisabled(false);
+    }
+}
+
+
+// VERIFY ACCOUNT
+
+async function verifyAccount() {
+
+    const token = getToken();
+
+    if (!token) {
+        showMessage(
+            "account-message",
+            "توکن ورود وجود ندارد"
+        );
+        return;
+    }
+
+    try {
+
+        const data = await apiRequest(
+            "/api/auth/me",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        document.getElementById("auth-form")
+            .classList.add("hidden");
+
+        document.getElementById("account-panel")
+            .classList.remove("hidden");
+
+        document.getElementById("account-username")
+            .textContent = "نام کاربری: " + data.username;
+
+        document.getElementById("account-id")
+            .textContent = "شناسه حساب: " + data.user_id;
+
+        showMessage(
+            "account-message",
+            "حساب شما معتبر است",
+            true
+        );
+
+    } catch (error) {
+
+        clearToken();
+
+        document.getElementById("account-panel")
+            .classList.add("hidden");
+
+        document.getElementById("auth-form")
+            .classList.remove("hidden");
+
+        showMessage(
+            "auth-message",
+            "اعتبار ورود تأیید نشد: " + error.message
+        );
+    }
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    clearToken();
+
+    document.getElementById("account-panel")
+        .classList.add("hidden");
+
+    document.getElementById("auth-form")
+        .classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+
+    showMessage(
+        "auth-message",
+        "با موفقیت از حساب خارج شدید",
+        true
+    );
+}
+
+
+// BUTTON CONTROL
+
+function setButtonsDisabled(disabled) {
+
+    document.getElementById("login-btn").disabled = disabled;
+
+    document.getElementById("register-btn").disabled = disabled;
+}
+
+
+// INITIALIZATION
+
+async function initialize() {
+
+    await checkServer();
+
+    if (getToken()) {
+        await verifyAccount();
+    }
+}
+
+initialize();
+
 </script>
 
 </body>

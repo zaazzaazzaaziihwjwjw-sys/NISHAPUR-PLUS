@@ -43,7 +43,7 @@ main {
     box-shadow: 0 3px 12px rgba(0,0,0,0.07);
 }
 
-input {
+input, textarea, select {
     width: 100%;
     padding: 13px;
     margin: 8px 0;
@@ -51,6 +51,7 @@ input {
     border-radius: 9px;
     font-size: 15px;
     text-align: right;
+    font-family: sans-serif;
 }
 
 button {
@@ -97,7 +98,7 @@ button:disabled {
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .account-info {
@@ -111,6 +112,91 @@ footer {
     color: #777;
     font-size: 12px;
     padding: 20px;
+}
+
+/* BUSINESS SECTION */
+
+.business-main-card {
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.business-main-card:active {
+    border-color: #123b70;
+    transform: scale(0.98);
+}
+
+.business-header {
+    background: #123b70;
+    color: white;
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.business-header h2 {
+    margin-top: 5px;
+}
+
+.business-search {
+    margin-bottom: 15px;
+}
+
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.business-category {
+    background: white;
+    border-radius: 13px;
+    padding: 20px 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.business-category:active {
+    border-color: #123b70;
+    transform: scale(0.97);
+}
+
+.category-icon {
+    font-size: 30px;
+    margin-bottom: 9px;
+}
+
+.business-category h4 {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.business-category p {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.business-result {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.business-empty {
+    color: #64748b;
+    line-height: 2;
+    padding: 15px;
+}
+
+.business-back {
+    margin-bottom: 15px;
 }
 </style>
 </head>
@@ -202,10 +288,222 @@ footer {
         <p>اطلاع‌رسانی و اخبار شهر</p>
     </div>
 
-    <div class="card">
+    <!-- BUSINESS MAIN CARD -->
+
+    <div class="card business-main-card"
+         onclick="openBusinesses()">
+
+        <div class="category-icon">🏪</div>
+
         <h3>کسب‌وکارهای شهر</h3>
-        <p>معرفی ظرفیت‌های اقتصادی نیشابور</p>
+
+        <p>معرفی، جست‌وجو و دسترسی به کسب‌وکارهای نیشابور</p>
+
+        <button onclick="event.stopPropagation(); openBusinesses()">
+            ورود به کسب‌وکارهای شهر
+        </button>
+
     </div>
+
+
+    <!-- BUSINESS HOME -->
+
+    <section id="business-page" class="hidden">
+
+        <div class="business-header">
+            <h2>🏪 کسب‌وکارهای شهر</h2>
+            <p>بازار و خدمات شهر نیشابور</p>
+        </div>
+
+        <button class="secondary business-back"
+                onclick="closeBusinesses()">
+            بازگشت به صفحه اصلی
+        </button>
+
+        <input
+            id="business-search"
+            class="business-search"
+            type="search"
+            placeholder="جست‌وجوی دسته‌بندی..."
+            oninput="searchBusinessCategories()"
+        >
+
+        <div id="business-categories" class="business-grid">
+
+            <div class="business-category"
+                 data-name="فروشگاه ها خرید پوشاک مواد غذایی">
+                <div class="category-icon">🛍️</div>
+                <h4>فروشگاه‌ها</h4>
+                <p>خرید و فروش محصولات</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="آرایشگاه پیرایشگاه زیبایی">
+                <div class="category-icon">💈</div>
+                <h4>آرایشگاه‌ها</h4>
+                <p>خدمات آرایشی و پیرایشی</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="نانوایی نان شیرینی">
+                <div class="category-icon">🥖</div>
+                <h4>نانوایی‌ها</h4>
+                <p>نان و محصولات نانوایی</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="رستوران غذا فست فود کافه">
+                <div class="category-icon">🍽️</div>
+                <h4>رستوران و کافه</h4>
+                <p>غذا و نوشیدنی</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="آموزشگاه مدرسه کلاس">
+                <div class="category-icon">🎓</div>
+                <h4>آموزشگاه‌ها</h4>
+                <p>آموزش و یادگیری</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="خدمات فنی تعمیرات">
+                <div class="category-icon">🔧</div>
+                <h4>خدمات فنی</h4>
+                <p>تعمیرات و خدمات تخصصی</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="سلامت درمان پزشکی">
+                <div class="category-icon">🏥</div>
+                <h4>سلامت و درمان</h4>
+                <p>مراکز درمانی و سلامت</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="ساختمان معماری املاک">
+                <div class="category-icon">🏢</div>
+                <h4>ساختمان و املاک</h4>
+                <p>خدمات ساختمانی و ملکی</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="حمل و نقل خودرو">
+                <div class="category-icon">🚕</div>
+                <h4>حمل‌ونقل</h4>
+                <p>خدمات جابه‌جایی</p>
+            </div>
+
+            <div class="business-category"
+                 data-name="سایر کسب و کارها">
+                <div class="category-icon">📦</div>
+                <h4>سایر کسب‌وکارها</h4>
+                <p>دیگر مشاغل شهر</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>ثبت کسب‌وکار در نیشابور پلاس</h3>
+            <p>
+                صاحبان کسب‌وکار می‌توانند برای معرفی مجموعه خود
+                درخواست ثبت ارسال کنند.
+            </p>
+            <button onclick="showBusinessRegistration()">
+                درخواست ثبت کسب‌وکار
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY DETAILS -->
+
+    <section id="business-category-page" class="hidden">
+
+        <button class="secondary business-back"
+                onclick="openBusinesses()">
+            بازگشت به دسته‌بندی‌ها
+        </button>
+
+        <div class="business-header">
+            <h2 id="selected-category-title"></h2>
+            <p id="selected-category-description"></p>
+        </div>
+
+        <div class="business-result">
+            <p class="business-empty">
+                فهرست کسب‌وکارهای این دسته پس از ثبت و تأیید
+                در این قسمت نمایش داده می‌شود.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- BUSINESS REGISTRATION FORM -->
+
+    <section id="business-registration-page" class="hidden">
+
+        <button class="secondary business-back"
+                onclick="openBusinesses()">
+            بازگشت به کسب‌وکارهای شهر
+        </button>
+
+        <div class="business-header">
+            <h2>ثبت درخواست کسب‌وکار</h2>
+            <p>اطلاعات کسب‌وکار خود را آماده کنید.</p>
+        </div>
+
+        <div class="card">
+
+            <input id="business-name"
+                   type="text"
+                   placeholder="نام کسب‌وکار">
+
+            <select id="business-type">
+                <option value="">انتخاب دسته‌بندی</option>
+                <option>فروشگاه‌ها</option>
+                <option>آرایشگاه‌ها</option>
+                <option>نانوایی‌ها</option>
+                <option>رستوران و کافه</option>
+                <option>آموزشگاه‌ها</option>
+                <option>خدمات فنی</option>
+                <option>سلامت و درمان</option>
+                <option>ساختمان و املاک</option>
+                <option>حمل‌ونقل</option>
+                <option>سایر کسب‌وکارها</option>
+            </select>
+
+            <input id="business-owner"
+                   type="text"
+                   placeholder="نام صاحب کسب‌وکار">
+
+            <input id="business-phone"
+                   type="tel"
+                   placeholder="شماره تماس">
+
+            <input id="business-address"
+                   type="text"
+                   placeholder="آدرس کسب‌وکار در نیشابور">
+
+            <textarea id="business-description"
+                      rows="4"
+                      placeholder="معرفی و توضیحات کسب‌وکار"></textarea>
+
+            <p class="message">
+                درخواست‌ها پس از اتصال به سامانه مدیریت،
+                برای بررسی و تأیید مدیر ارسال خواهند شد.
+            </p>
+
+            <button onclick="prepareBusinessRequest()">
+                بررسی اطلاعات درخواست
+            </button>
+
+            <p id="business-form-message" class="message"></p>
+
+        </div>
+
+    </section>
 
 </main>
 
@@ -457,8 +755,6 @@ async function login() {
             );
         }
 
-        // Save token permanently
-
         saveToken(data.access_token);
 
         document.getElementById("password").value = "";
@@ -579,6 +875,185 @@ function setButtonsDisabled(disabled) {
 
     document.getElementById("register-btn").disabled =
         disabled;
+}
+
+
+// BUSINESS NAVIGATION
+
+function hideBusinessPages() {
+
+    document.getElementById("business-page")
+        .classList.add("hidden");
+
+    document.getElementById("business-category-page")
+        .classList.add("hidden");
+
+    document.getElementById("business-registration-page")
+        .classList.add("hidden");
+}
+
+
+function openBusinesses() {
+
+    hideBusinessPages();
+
+    document.getElementById("business-page")
+        .classList.remove("hidden");
+
+    document.getElementById("business-search").value = "";
+
+    searchBusinessCategories();
+
+    window.scrollTo(0, 0);
+}
+
+
+function closeBusinesses() {
+
+    hideBusinessPages();
+
+    window.scrollTo(0, 0);
+}
+
+
+// CATEGORY NAVIGATION
+
+const businessCategories = {
+
+    "فروشگاه‌ها": "خرید و فروش محصولات و کالاهای مختلف",
+
+    "آرایشگاه‌ها": "معرفی آرایشگاه‌ها و خدمات آرایشی و پیرایشی",
+
+    "نانوایی‌ها": "معرفی نانوایی‌ها و محصولات نانوایی",
+
+    "رستوران و کافه": "معرفی رستوران‌ها، کافه‌ها و مراکز تهیه غذا",
+
+    "آموزشگاه‌ها": "معرفی مراکز آموزشی و آموزشگاه‌های شهر",
+
+    "خدمات فنی": "معرفی تعمیرکاران و ارائه‌دهندگان خدمات فنی",
+
+    "سلامت و درمان": "معرفی مراکز درمانی و خدمات سلامت",
+
+    "ساختمان و املاک": "معرفی خدمات ساختمانی و املاک",
+
+    "حمل‌ونقل": "معرفی خدمات حمل‌ونقل شهری",
+
+    "سایر کسب‌وکارها": "معرفی دیگر کسب‌وکارهای نیشابور"
+};
+
+
+document.querySelectorAll(".business-category")
+    .forEach(category => {
+
+        category.addEventListener("click", () => {
+
+            const name =
+                category.querySelector("h4").textContent;
+
+            openBusinessCategory(name);
+
+        });
+
+    });
+
+
+function openBusinessCategory(name) {
+
+    hideBusinessPages();
+
+    document.getElementById("business-category-page")
+        .classList.remove("hidden");
+
+    document.getElementById("selected-category-title")
+        .textContent = name;
+
+    document.getElementById("selected-category-description")
+        .textContent = businessCategories[name] || "";
+
+    window.scrollTo(0, 0);
+}
+
+
+// CATEGORY SEARCH
+
+function searchBusinessCategories() {
+
+    const search =
+        document.getElementById("business-search")
+            .value.trim().toLowerCase();
+
+    document.querySelectorAll(".business-category")
+        .forEach(category => {
+
+            const name =
+                category.getAttribute("data-name").toLowerCase();
+
+            category.style.display =
+                name.includes(search) ? "block" : "none";
+
+        });
+}
+
+
+// BUSINESS REGISTRATION
+
+function showBusinessRegistration() {
+
+    hideBusinessPages();
+
+    document.getElementById("business-registration-page")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+
+function prepareBusinessRequest() {
+
+    const name =
+        document.getElementById("business-name").value.trim();
+
+    const type =
+        document.getElementById("business-type").value;
+
+    const owner =
+        document.getElementById("business-owner").value.trim();
+
+    const phone =
+        document.getElementById("business-phone").value.trim();
+
+    const address =
+        document.getElementById("business-address").value.trim();
+
+    const description =
+        document.getElementById("business-description").value.trim();
+
+
+    if (!name || !type || !owner || !phone || !address) {
+
+        showMessage(
+            "business-form-message",
+            "لطفاً نام، دسته‌بندی، صاحب کسب‌وکار، شماره تماس و آدرس را تکمیل کنید."
+        );
+
+        return;
+    }
+
+    if (!/^09\d{9}$/.test(phone)) {
+
+        showMessage(
+            "business-form-message",
+            "شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد."
+        );
+
+        return;
+    }
+
+    showMessage(
+        "business-form-message",
+        "اطلاعات اولیه تکمیل شد. برای ارسال واقعی درخواست، باید این فرم به API ثبت کسب‌وکار در سرور متصل شود.",
+        true
+    );
 }
 
 

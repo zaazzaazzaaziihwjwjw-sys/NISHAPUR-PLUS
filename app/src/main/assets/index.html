@@ -220,23 +220,37 @@ const SERVER_URL =
 
 const TOKEN_KEY = "nishapur_session_token";
 
+
+// PERMANENT TOKEN STORAGE
+
 function getToken() {
-    return sessionStorage.getItem(TOKEN_KEY);
+    return localStorage.getItem(TOKEN_KEY);
 }
 
 function saveToken(token) {
-    sessionStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(TOKEN_KEY, token);
 }
 
 function clearToken() {
-    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
 }
 
+
+// MESSAGE
+
 function showMessage(id, message, success = false) {
+
     const element = document.getElementById(id);
+
     element.textContent = message;
-    element.style.color = success ? "#16834a" : "#c62828";
+
+    element.style.color = success
+        ? "#16834a"
+        : "#c62828";
 }
+
+
+// API REQUEST
 
 async function apiRequest(path, options = {}) {
 
@@ -258,12 +272,18 @@ async function apiRequest(path, options = {}) {
     let data = {};
 
     try {
+
         data = text ? JSON.parse(text) : {};
+
     } catch {
-        throw new Error("پاسخ سرور قابل خواندن نیست");
+
+        throw new Error(
+            "پاسخ سرور قابل خواندن نیست"
+        );
     }
 
     if (!response.ok) {
+
         const detail = data.detail;
 
         throw new Error(
@@ -281,9 +301,11 @@ async function apiRequest(path, options = {}) {
 
 async function checkServer() {
 
-    const status = document.getElementById("server-status");
+    const status =
+        document.getElementById("server-status");
 
     status.textContent = "در حال اتصال...";
+
     status.className = "";
 
     try {
@@ -291,18 +313,27 @@ async function checkServer() {
         const data = await apiRequest("/health");
 
         if (data.status !== "healthy") {
-            throw new Error("پاسخ نامعتبر سرور");
+
+            throw new Error(
+                "پاسخ نامعتبر سرور"
+            );
         }
 
         status.textContent = "سرور آنلاین است";
+
         status.className = "online";
 
     } catch (error) {
 
-        status.textContent = "اتصال به سرور برقرار نشد";
+        status.textContent =
+            "اتصال به سرور برقرار نشد";
+
         status.className = "offline";
 
-        console.error("Server error:", error.message);
+        console.error(
+            "Server error:",
+            error.message
+        );
     }
 }
 
@@ -318,23 +349,32 @@ async function register() {
         document.getElementById("password").value;
 
     if (!username || !password) {
-        showMessage("auth-message", "نام کاربری و رمز عبور را وارد کنید");
+
+        showMessage(
+            "auth-message",
+            "نام کاربری و رمز عبور را وارد کنید"
+        );
+
         return;
     }
 
     if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+
         showMessage(
             "auth-message",
             "نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا _ باشد"
         );
+
         return;
     }
 
     if (password.length < 8) {
+
         showMessage(
             "auth-message",
             "رمز عبور باید حداقل ۸ کاراکتر باشد"
         );
+
         return;
     }
 
@@ -342,10 +382,11 @@ async function register() {
 
     try {
 
-        const data = await apiRequest(
+        await apiRequest(
             "/api/auth/register",
             {
                 method: "POST",
+
                 body: JSON.stringify({
                     username,
                     password
@@ -367,6 +408,7 @@ async function register() {
         );
 
     } finally {
+
         setButtonsDisabled(false);
     }
 }
@@ -383,7 +425,12 @@ async function login() {
         document.getElementById("password").value;
 
     if (!username || !password) {
-        showMessage("auth-message", "اطلاعات ورود را وارد کنید");
+
+        showMessage(
+            "auth-message",
+            "اطلاعات ورود را وارد کنید"
+        );
+
         return;
     }
 
@@ -395,6 +442,7 @@ async function login() {
             "/api/auth/login",
             {
                 method: "POST",
+
                 body: JSON.stringify({
                     username,
                     password
@@ -403,8 +451,13 @@ async function login() {
         );
 
         if (!data.access_token) {
-            throw new Error("توکن ورود از سرور دریافت نشد");
+
+            throw new Error(
+                "توکن ورود از سرور دریافت نشد"
+            );
         }
+
+        // Save token permanently
 
         saveToken(data.access_token);
 
@@ -422,6 +475,7 @@ async function login() {
         );
 
     } finally {
+
         setButtonsDisabled(false);
     }
 }
@@ -434,10 +488,12 @@ async function verifyAccount() {
     const token = getToken();
 
     if (!token) {
+
         showMessage(
             "account-message",
             "توکن ورود وجود ندارد"
         );
+
         return;
     }
 
@@ -447,6 +503,7 @@ async function verifyAccount() {
             "/api/auth/me",
             {
                 method: "GET",
+
                 headers: {
                     "Authorization": "Bearer " + token
                 }
@@ -460,10 +517,12 @@ async function verifyAccount() {
             .classList.remove("hidden");
 
         document.getElementById("account-username")
-            .textContent = "نام کاربری: " + data.username;
+            .textContent =
+            "نام کاربری: " + data.username;
 
         document.getElementById("account-id")
-            .textContent = "شناسه حساب: " + data.user_id;
+            .textContent =
+            "شناسه حساب: " + data.user_id;
 
         showMessage(
             "account-message",
@@ -515,9 +574,11 @@ function logout() {
 
 function setButtonsDisabled(disabled) {
 
-    document.getElementById("login-btn").disabled = disabled;
+    document.getElementById("login-btn").disabled =
+        disabled;
 
-    document.getElementById("register-btn").disabled = disabled;
+    document.getElementById("register-btn").disabled =
+        disabled;
 }
 
 
@@ -527,8 +588,12 @@ async function initialize() {
 
     await checkServer();
 
-    if (getToken()) {
+    const token = getToken();
+
+    if (token) {
+
         await verifyAccount();
+
     }
 }
 

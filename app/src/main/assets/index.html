@@ -1,776 +1,179 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NISHAPUR PLUS</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;background:#f3f5f8;color:#17243a;text-align:center}
 header{background:#123b70;color:white;padding:22px 15px}
 h1{font-size:29px;margin:8px}
-main{padding:15px;max-width:550px;margin:auto}
+main{padding:15px;max-width:650px;margin:auto}
 .card{background:white;padding:20px;margin:14px 0;border-radius:15px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
 input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd3df;border-radius:9px;font-size:15px;text-align:right;font-family:sans-serif}
 button{width:100%;padding:13px;margin-top:9px;border:0;border-radius:9px;background:#123b70;color:white;font-size:16px;cursor:pointer}
-button.secondary{background:#64748b}
-button.danger{background:#c62828}
+button.secondary{background:#64748b} button.danger{background:#c62828} button.success{background:#16834a}
 button:disabled{opacity:.6}
 .hidden{display:none!important}
-#server-status{font-weight:bold;color:#777}
-.online{color:#16834a!important}
-.offline{color:#c62828!important}
+#server-status{font-weight:bold;color:#777}.online{color:#16834a!important}.offline{color:#c62828!important}
 .message{margin-top:12px;font-size:14px;line-height:1.8}
 .account-info{background:#eef5ff;padding:14px;border-radius:10px;line-height:2}
 footer{color:#777;font-size:12px;padding:20px}
 .main-panel{cursor:pointer;transition:.2s;border:2px solid transparent}
 .main-panel:active{transform:scale(.98);border-color:#123b70}
-.panel-icon{font-size:34px;margin-bottom:8px}
-.panel-description{color:#64748b;font-size:13px;line-height:1.8}
+.panel-icon{font-size:34px;margin-bottom:8px}.panel-description{color:#64748b;font-size:13px;line-height:1.8}
 .page-header{background:#123b70;color:white;padding:20px;border-radius:13px;margin-bottom:15px}
-.page-header h2{margin:5px}
-.back-button{margin-bottom:15px}
+.page-header h2{margin:5px}.back-button{margin-bottom:15px}
 .business-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
 .business-category{background:white;border-radius:13px;padding:18px 8px;box-shadow:0 3px 12px rgba(0,0,0,.06);cursor:pointer}
 .business-category:active{transform:scale(.97)}
-.business-category h4{margin:7px 0;font-size:14px}
-.business-category p{color:#64748b;font-size:12px}
-.category-icon{font-size:29px}
-.empty-state{background:white;padding:25px 15px;border-radius:13px;line-height:2;color:#64748b}
+.business-category h4{margin:7px 0;font-size:14px}.business-category p{color:#64748b;font-size:12px}
+.category-icon{font-size:29px}.empty-state{background:white;padding:25px 15px;border-radius:13px;line-height:2;color:#64748b}
 .info-box{background:#eef5ff;border-radius:12px;padding:15px;line-height:2;margin:12px 0}
 .big-clock{font-size:38px;font-weight:bold;direction:ltr;margin:12px 0}
-.weather-temperature{font-size:42px;font-weight:bold;margin:12px 0}
-.weather-icon{font-size:55px}
-.news-item{background:white;padding:16px;border-radius:12px;margin:12px 0;text-align:right;line-height:1.9}
-.news-date{font-size:12px;color:#64748b}
-.news-item img{width:100%;border-radius:10px;margin:8px 0}
-.news-item a{color:#123b70;word-break:break-word}
+.weather-temperature{font-size:42px;font-weight:bold;margin:12px 0}.weather-icon{font-size:55px}
+.news-item,.business-item,.product-item{background:white;padding:16px;border-radius:12px;margin:12px 0;text-align:right;line-height:1.9;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.news-date{font-size:12px;color:#64748b}.news-item img,.business-item img,.product-item img{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin:8px 0}
+.news-item a,.business-item a{color:#123b70;word-break:break-word}
 .admin-label{background:#eef5ff;padding:10px;border-radius:9px;color:#123b70}
+.verified{display:inline-block;background:#e8f2ff;color:#0875d1;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:bold;margin:4px}
+.sale-badge{display:inline-block;background:#e7f7ed;color:#16834a;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:bold;margin:4px}
+.small-muted{font-size:12px;color:#64748b}.row-actions{display:flex;gap:8px}.row-actions button{flex:1}
+.price{font-weight:bold;color:#123b70}.section-title{margin:22px 0 8px}
 </style>
 </head>
-
 <body>
-<header>
-<h1>نیشابور پلاس</h1>
-<p>شهر هوشمند، زندگی آسان‌تر</p>
-</header>
-
+<header><h1>نیشابور پلاس</h1><p>شهر هوشمند، زندگی آسان‌تر</p></header>
 <main>
-
-<!-- HOME -->
 <section id="home-page">
-
-<div class="card">
-<h2>به نیشابور پلاس خوش آمدید</h2>
-<p>خدمات هوشمند شهر نیشابور</p>
-</div>
-
-<div class="card main-panel" onclick="openPage('clock-page')">
-<div class="panel-icon">🕒</div>
-<h3>ساعت نیشابور</h3>
-<div class="big-clock" id="home-clock">--:--:--</div>
-<p class="panel-description" id="home-date">در حال دریافت تاریخ...</p>
-<p class="panel-description">مشاهده جزئیات ساعت</p>
-</div>
-
-<div class="card main-panel" onclick="openWeather()">
-<div class="panel-icon">🌤️</div>
-<h3>آب‌وهوای نیشابور</h3>
-<div class="weather-temperature" id="home-temperature">--°</div>
-<p id="home-weather-description">در حال دریافت اطلاعات هوا...</p>
-<p class="panel-description">مشاهده وضعیت کامل آب‌وهوا</p>
-</div>
-
-<div class="card">
-<h3>وضعیت سرور</h3>
-<p id="server-status">در حال بررسی اتصال...</p>
-<button class="secondary" onclick="checkServer()">بررسی مجدد سرور</button>
-</div>
-
+<div class="card"><h2>به نیشابور پلاس خوش آمدید</h2><p>خدمات هوشمند شهر نیشابور</p></div>
+<div class="card main-panel" onclick="openPage('clock-page')"><div class="panel-icon">🕒</div><h3>ساعت نیشابور</h3><div class="big-clock" id="home-clock">--:--:--</div><p class="panel-description" id="home-date">در حال دریافت تاریخ...</p><p class="panel-description">مشاهده جزئیات ساعت</p></div>
+<div class="card main-panel" onclick="openWeather()"><div class="panel-icon">🌤️</div><h3>آب‌وهوای نیشابور</h3><div class="weather-temperature" id="home-temperature">--°</div><p id="home-weather-description">در حال دریافت اطلاعات هوا...</p><p class="panel-description">مشاهده وضعیت کامل آب‌وهوا</p></div>
+<div class="card"><h3>وضعیت سرور</h3><p id="server-status">در حال بررسی اتصال...</p><button class="secondary" onclick="checkServer()">بررسی مجدد سرور</button></div>
 <div class="card" id="auth-card">
 <h3>حساب کاربری</h3>
-
-<div id="auth-form">
-<input id="username" type="text" placeholder="نام کاربری" autocomplete="username" maxlength="24">
-<input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password" maxlength="128">
-<button id="login-btn" onclick="login()">ورود به حساب</button>
-<button id="register-btn" class="secondary" onclick="register()">ایجاد حساب جدید</button>
-<p id="auth-message" class="message"></p>
-</div>
-
-<div id="account-panel" class="hidden">
-<div class="account-info">
-<h3>ورود موفقیت‌آمیز بود</h3>
-<p id="account-username"></p>
-<p id="account-id"></p>
-<p id="account-role"></p>
-</div>
-
+<div id="auth-form"><input id="username" type="text" placeholder="نام کاربری" autocomplete="username" maxlength="24"><input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password" maxlength="128"><button id="login-btn" onclick="login()">ورود به حساب</button><button id="register-btn" class="secondary" onclick="register()">ایجاد حساب جدید</button><p id="auth-message" class="message"></p></div>
+<div id="account-panel" class="hidden"><div class="account-info"><h3>ورود موفقیت‌آمیز بود</h3><p id="account-username"></p><p id="account-id"></p><p id="account-role"></p></div>
 <button id="admin-news-button" class="hidden" onclick="openAdminNews()">🛠️ مدیریت اخبار</button>
-
-<button class="secondary" onclick="verifyAccount()">بررسی اعتبار حساب</button>
-<button class="danger" onclick="logout()">خروج از حساب</button>
-<p id="account-message" class="message"></p>
+<button id="admin-business-button" class="hidden" onclick="openAdminBusinesses()">🏪 مدیریت کسب‌وکارها</button>
+<button id="seller-panel-button" class="hidden" onclick="openSellerPanel()">📦 پنل کسب‌وکار من</button>
+<button class="secondary" onclick="verifyAccount()">بررسی اعتبار حساب</button><button class="danger" onclick="logout()">خروج از حساب</button><p id="account-message" class="message"></p></div>
 </div>
-</div>
-
-<div class="card main-panel" onclick="openPage('services-page')">
-<div class="panel-icon">🏙️</div>
-<h3>خدمات شهری</h3>
-<p class="panel-description">همراه شهروندان نیشابور</p>
-<p>به‌زودی</p>
-</div>
-
-<div class="card main-panel" onclick="openPage('news-page');loadPublicNews()">
-<div class="panel-icon">📰</div>
-<h3>اخبار نیشابور</h3>
-<p class="panel-description">آخرین اخبار و رویدادهای شهر</p>
-<button>ورود به اخبار نیشابور</button>
-</div>
-
-<div class="card main-panel" onclick="openBusinesses()">
-<div class="panel-icon">🏪</div>
-<h3>کسب‌وکارهای شهر</h3>
-<p class="panel-description">معرفی، جست‌وجو و دسترسی به کسب‌وکارهای نیشابور</p>
-<button>ورود به کسب‌وکارهای شهر</button>
-</div>
-
+<div class="card main-panel" onclick="openPage('services-page')"><div class="panel-icon">🏙️</div><h3>خدمات شهری</h3><p class="panel-description">همراه شهروندان نیشابور</p><p>به‌زودی</p></div>
+<div class="card main-panel" onclick="openPage('news-page');loadPublicNews()"><div class="panel-icon">📰</div><h3>اخبار نیشابور</h3><p class="panel-description">آخرین اخبار و رویدادهای شهر</p><button>ورود به اخبار نیشابور</button></div>
+<div class="card main-panel" onclick="openBusinesses()"><div class="panel-icon">🏪</div><h3>کسب‌وکارهای شهر</h3><p class="panel-description">معرفی، جست‌وجو و دسترسی به کسب‌وکارهای نیشابور</p><button>ورود به کسب‌وکارهای شهر</button></div>
 </section>
 
-<!-- SERVICES -->
-<section id="services-page" class="hidden">
-<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
-<div class="page-header"><h2>🏙️ خدمات شهری</h2><p>خدمات و امکانات شهروندی نیشابور</p></div>
-<div class="empty-state">
-<div class="panel-icon">🚧</div>
-<h3>این بخش به‌زودی فعال می‌شود</h3>
-<p>امکانات خدمات شهری نیشابور پلاس در این قسمت قرار خواهند گرفت.</p>
-</div>
-</section>
+<section id="services-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🏙️ خدمات شهری</h2><p>خدمات و امکانات شهروندی نیشابور</p></div><div class="empty-state"><div class="panel-icon">🚧</div><h3>این بخش به‌زودی فعال می‌شود</h3><p>امکانات خدمات شهری نیشابور پلاس در این قسمت قرار خواهند گرفت.</p></div></section>
 
-<!-- PUBLIC NEWS -->
-<section id="news-page" class="hidden">
-<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
-<div class="page-header"><h2>📰 اخبار نیشابور</h2><p>خبرها و رویدادهای شهر</p></div>
-<div id="news-list">
-<div class="empty-state">در حال دریافت اخبار...</div>
-</div>
-<button class="secondary" onclick="loadPublicNews()">به‌روزرسانی اخبار</button>
-</section>
+<section id="news-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>📰 اخبار نیشابور</h2><p>خبرها و رویدادهای شهر</p></div><div id="news-list"><div class="empty-state">در حال دریافت اخبار...</div></div><button class="secondary" onclick="loadPublicNews()">به‌روزرسانی اخبار</button></section>
 
-<!-- ADMIN NEWS -->
-<section id="admin-news-page" class="hidden">
-<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
+<section id="admin-news-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🛠️ مدیریت اخبار</h2><p>پنل اختصاصی مدیر نیشابور پلاس</p></div><div class="card"><p class="admin-label">بخش خصوصی مدیریت اخبار</p><h3>اخبار در انتظار تأیید</h3><button onclick="loadPendingNews()">به‌روزرسانی فهرست اخبار</button><p id="admin-news-message" class="message"></p></div><div id="pending-news-list"></div></section>
 
-<div class="page-header">
-<h2>🛠️ مدیریت اخبار</h2>
-<p>پنل اختصاصی مدیر نیشابور پلاس</p>
-</div>
-
-<div class="card">
-<p class="admin-label">بخش خصوصی مدیریت اخبار</p>
-<h3>اخبار در انتظار تأیید</h3>
-<button onclick="loadPendingNews()">به‌روزرسانی فهرست اخبار</button>
-<p id="admin-news-message" class="message"></p>
-</div>
-
-<div id="pending-news-list"></div>
-</section>
-
-<!-- BUSINESSES -->
 <section id="business-page" class="hidden">
-<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
-<div class="page-header"><h2>🏪 کسب‌وکارهای شهر</h2><p>بازار و خدمات شهر نیشابور</p></div>
-
+<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🏪 کسب‌وکارهای شهر</h2><p>بازار و خدمات شهر نیشابور</p></div>
 <input id="business-search" type="search" placeholder="جست‌وجوی دسته‌بندی..." oninput="searchBusinessCategories()">
-
 <div id="business-categories" class="business-grid">
-
-<div class="business-category" data-name="فروشگاه ها خرید پوشاک مواد غذایی">
-<div class="category-icon">🛍️</div><h4>فروشگاه‌ها</h4><p>خرید و فروش محصولات</p>
+<div class="business-category" data-name="فروشگاه ها خرید پوشاک مواد غذایی"><div class="category-icon">🛍️</div><h4>فروشگاه‌ها</h4><p>خرید و فروش محصولات</p></div>
+<div class="business-category" data-name="آرایشگاه پیرایشگاه زیبایی"><div class="category-icon">💈</div><h4>آرایشگاه‌ها</h4><p>خدمات آرایشی و پیرایشی</p></div>
+<div class="business-category" data-name="نانوایی نان شیرینی"><div class="category-icon">🥖</div><h4>نانوایی‌ها</h4><p>نان و محصولات نانوایی</p></div>
+<div class="business-category" data-name="رستوران غذا فست فود کافه"><div class="category-icon">🍽️</div><h4>رستوران و کافه</h4><p>غذا و نوشیدنی</p></div>
+<div class="business-category" data-name="آموزشگاه مدرسه کلاس"><div class="category-icon">🎓</div><h4>آموزشگاه‌ها</h4><p>آموزش و یادگیری</p></div>
+<div class="business-category" data-name="خدمات فنی تعمیرات"><div class="category-icon">🔧</div><h4>خدمات فنی</h4><p>تعمیرات و خدمات تخصصی</p></div>
+<div class="business-category" data-name="سلامت درمان پزشکی"><div class="category-icon">🏥</div><h4>سلامت و درمان</h4><p>مراکز درمانی و سلامت</p></div>
+<div class="business-category" data-name="ساختمان معماری املاک"><div class="category-icon">🏢</div><h4>ساختمان و املاک</h4><p>خدمات ساختمانی و ملکی</p></div>
+<div class="business-category" data-name="حمل و نقل خودرو"><div class="category-icon">🚕</div><h4>حمل‌ونقل</h4><p>خدمات جابه‌جایی</p></div>
+<div class="business-category" data-name="سایر کسب و کارها"><div class="category-icon">📦</div><h4>سایر کسب‌وکارها</h4><p>دیگر مشاغل شهر</p></div>
 </div>
-
-<div class="business-category" data-name="آرایشگاه پیرایشگاه زیبایی">
-<div class="category-icon">💈</div><h4>آرایشگاه‌ها</h4><p>خدمات آرایشی و پیرایشی</p>
-</div>
-
-<div class="business-category" data-name="نانوایی نان شیرینی">
-<div class="category-icon">🥖</div><h4>نانوایی‌ها</h4><p>نان و محصولات نانوایی</p>
-</div>
-
-<div class="business-category" data-name="رستوران غذا فست فود کافه">
-<div class="category-icon">🍽️</div><h4>رستوران و کافه</h4><p>غذا و نوشیدنی</p>
-</div>
-
-<div class="business-category" data-name="آموزشگاه مدرسه کلاس">
-<div class="category-icon">🎓</div><h4>آموزشگاه‌ها</h4><p>آموزش و یادگیری</p>
-</div>
-
-<div class="business-category" data-name="خدمات فنی تعمیرات">
-<div class="category-icon">🔧</div><h4>خدمات فنی</h4><p>تعمیرات و خدمات تخصصی</p>
-</div>
-
-<div class="business-category" data-name="سلامت درمان پزشکی">
-<div class="category-icon">🏥</div><h4>سلامت و درمان</h4><p>مراکز درمانی و سلامت</p>
-</div>
-
-<div class="business-category" data-name="ساختمان معماری املاک">
-<div class="category-icon">🏢</div><h4>ساختمان و املاک</h4><p>خدمات ساختمانی و ملکی</p>
-</div>
-
-<div class="business-category" data-name="حمل و نقل خودرو">
-<div class="category-icon">🚕</div><h4>حمل‌ونقل</h4><p>خدمات جابه‌جایی</p>
-</div>
-
-<div class="business-category" data-name="سایر کسب و کارها">
-<div class="category-icon">📦</div><h4>سایر کسب‌وکارها</h4><p>دیگر مشاغل شهر</p>
-</div>
-
-</div>
-
-<div class="card">
-<h3>ثبت کسب‌وکار در نیشابور پلاس</h3>
-<p>برای معرفی کسب‌وکار خود درخواست ثبت آماده کنید.</p>
-<button onclick="showBusinessRegistration()">درخواست ثبت کسب‌وکار</button>
-</div>
+<div class="card"><h3>ثبت کسب‌وکار در نیشابور پلاس</h3><p>برای معرفی کسب‌وکار خود درخواست ثبت کنید.</p><button onclick="showBusinessRegistration()">درخواست ثبت کسب‌وکار</button><button class="secondary" onclick="openSellerPanel()">پنل کسب‌وکار من</button></div>
 </section>
 
-<!-- CATEGORY DETAIL -->
-<section id="business-category-page" class="hidden">
-<button class="secondary back-button" onclick="openBusinesses()">بازگشت به دسته‌بندی‌ها</button>
-<div class="page-header">
-<h2 id="selected-category-title"></h2>
-<p id="selected-category-description"></p>
-</div>
-<div class="empty-state">
-<p>کسب‌وکارهای ثبت‌شده و تأییدشده این دسته در این قسمت نمایش داده می‌شوند.</p>
-</div>
-</section>
+<section id="business-category-page" class="hidden"><button class="secondary back-button" onclick="openBusinesses()">بازگشت به دسته‌بندی‌ها</button><div class="page-header"><h2 id="selected-category-title"></h2><p id="selected-category-description"></p></div><div id="category-business-list"><div class="empty-state">در حال دریافت کسب‌وکارها...</div></div></section>
 
-<!-- BUSINESS REGISTRATION -->
-<section id="business-registration-page" class="hidden">
-<button class="secondary back-button" onclick="openBusinesses()">بازگشت به کسب‌وکارهای شهر</button>
-<div class="page-header"><h2>ثبت درخواست کسب‌وکار</h2><p>اطلاعات کسب‌وکار خود را وارد کنید.</p></div>
-
+<section id="business-registration-page" class="hidden"><button class="secondary back-button" onclick="openBusinesses()">بازگشت به کسب‌وکارهای شهر</button><div class="page-header"><h2>ثبت درخواست کسب‌وکار</h2><p>اطلاعات کسب‌وکار خود را وارد کنید.</p></div>
 <div class="card">
 <input id="business-name" type="text" placeholder="نام کسب‌وکار">
-
-<select id="business-type">
-<option value="">انتخاب دسته‌بندی</option>
-<option>فروشگاه‌ها</option><option>آرایشگاه‌ها</option><option>نانوایی‌ها</option>
-<option>رستوران و کافه</option><option>آموزشگاه‌ها</option><option>خدمات فنی</option>
-<option>سلامت و درمان</option><option>ساختمان و املاک</option><option>حمل‌ونقل</option>
-<option>سایر کسب‌وکارها</option>
-</select>
-
-<input id="business-owner" type="text" placeholder="نام صاحب کسب‌وکار">
+<select id="business-type"><option value="">انتخاب دسته‌بندی</option><option>فروشگاه‌ها</option><option>آرایشگاه‌ها</option><option>نانوایی‌ها</option><option>رستوران و کافه</option><option>آموزشگاه‌ها</option><option>خدمات فنی</option><option>سلامت و درمان</option><option>ساختمان و املاک</option><option>حمل‌ونقل</option><option>سایر کسب‌وکارها</option></select>
+<input id="business-owner" type="text" placeholder="نام صاحب کسب‌وکار (برای نمایش ثبت نمی‌شود)">
 <input id="business-phone" type="tel" placeholder="شماره تماس">
 <input id="business-address" type="text" placeholder="آدرس کسب‌وکار در نیشابور">
 <textarea id="business-description" rows="4" placeholder="معرفی و توضیحات کسب‌وکار"></textarea>
+<input id="business-logo" type="url" placeholder="لینک لوگو (اختیاری؛ آدرس تصویر)">
+<p class="message">درخواست پس از ارسال در صف بررسی مدیر قرار می‌گیرد. فقط کسب‌وکارهای تأییدشده نمایش داده می‌شوند.</p>
+<button id="business-submit-btn" onclick="submitBusinessRequest()">ارسال درخواست ثبت</button><p id="business-form-message" class="message"></p>
+</div></section>
 
-<p class="message">پس از تکمیل اطلاعات، درخواست برای اتصال به سامانه ثبت آماده خواهد بود.</p>
-<button onclick="prepareBusinessRequest()">بررسی اطلاعات درخواست</button>
-<p id="business-form-message" class="message"></p>
-</div>
-</section>
+<section id="admin-business-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🏪 مدیریت کسب‌وکارها</h2><p>بررسی درخواست‌ها و تأیید کسب‌وکارها</p></div><div class="card"><button onclick="loadAdminBusinesses()">به‌روزرسانی فهرست</button><p id="admin-business-message" class="message"></p></div><div id="admin-business-list"></div></section>
 
-<!-- CLOCK -->
-<section id="clock-page" class="hidden">
-<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
-<div class="page-header"><h2>🕒 ساعت نیشابور</h2><p>زمان رسمی ایران</p></div>
-<div class="card">
-<div class="big-clock" id="detail-clock">--:--:--</div>
-<h3 id="detail-date">در حال دریافت تاریخ...</h3>
-<p>منطقه زمانی: Asia/Tehran</p>
-</div>
-</section>
+<section id="seller-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>📦 پنل کسب‌وکار من</h2><p>مدیریت محصولات و ثبت فروش</p></div><div id="seller-business-info"></div>
+<div id="seller-tools" class="hidden">
+<div class="card"><h3>افزودن محصول</h3><input id="product-name" placeholder="نام محصول"><textarea id="product-description" rows="2" placeholder="توضیحات محصول"></textarea><input id="product-price" type="number" min="0" step="1" placeholder="قیمت (تومان)"><input id="product-image" type="url" placeholder="لینک تصویر محصول (اختیاری)"><button onclick="addProduct()">ثبت محصول</button><p id="product-message" class="message"></p></div>
+<div class="card"><h3>محصولات من</h3><button class="secondary" onclick="loadSellerPanel()">به‌روزرسانی محصولات</button><div id="seller-products"></div></div>
+<div class="card"><h3>ثبت فروش</h3><p class="small-muted">فروش به‌صورت دستی توسط صاحب کسب‌وکار ثبت می‌شود.</p><select id="sale-product"><option value="">انتخاب محصول</option></select><input id="sale-quantity" type="number" min="1" step="1" value="1" placeholder="تعداد"><input id="sale-reference" type="text" placeholder="کد یا توضیح مرجع فروش"><button onclick="recordSale()">ثبت فروش</button><p id="sale-message" class="message"></p></div>
+<div class="card"><h3>سوابق فروش</h3><button class="secondary" onclick="loadSales()">به‌روزرسانی سوابق</button><div id="seller-sales"></div></div>
+</div></section>
 
-<!-- WEATHER -->
-<section id="weather-page" class="hidden">
-<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
-<div class="page-header"><h2>🌤️ آب‌وهوای نیشابور</h2><p>وضعیت هوا در شهر نیشابور</p></div>
-<div class="card">
-<div class="weather-icon" id="detail-weather-icon">🌤️</div>
-<div class="weather-temperature" id="detail-temperature">--°</div>
-<h3 id="detail-weather-description">در حال دریافت اطلاعات...</h3>
-<p id="weather-feels">دمای احساسی: --</p>
-<p id="weather-wind">سرعت باد: --</p>
-<p id="weather-humidity">رطوبت: --</p>
-<p class="message" id="weather-updated"></p>
-<button class="secondary" onclick="loadWeather()">به‌روزرسانی آب‌وهوا</button>
-</div>
-</section>
-
-</main>
-<footer>NISHAPUR PLUS</footer>
+<section id="clock-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🕒 ساعت نیشابور</h2><p>زمان رسمی ایران</p></div><div class="card"><div class="big-clock" id="detail-clock">--:--:--</div><h3 id="detail-date">در حال دریافت تاریخ...</h3><p>منطقه زمانی: Asia/Tehran</p></div></section>
+<section id="weather-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🌤️ آب‌وهوای نیشابور</h2><p>وضعیت هوا در شهر نیشابور</p></div><div class="card"><div class="weather-icon" id="detail-weather-icon">🌤️</div><div class="weather-temperature" id="detail-temperature">--°</div><h3 id="detail-weather-description">در حال دریافت اطلاعات...</h3><p id="weather-feels">دمای احساسی: --</p><p id="weather-wind">سرعت باد: --</p><p id="weather-humidity">رطوبت: --</p><p class="message" id="weather-updated"></p><button class="secondary" onclick="loadWeather()">به‌روزرسانی آب‌وهوا</button></div></section>
+</main><footer>NISHAPUR PLUS</footer>
 
 <script>
 const SERVER_URL="https://nishapur-plus-backend1.onrender.com";
 const TOKEN_KEY="nishapur_session_token";
-
-const pageIds=[
-"home-page","services-page","news-page","admin-news-page",
-"business-page","business-category-page","business-registration-page",
-"clock-page","weather-page"
-];
-
-function openPage(pageId){
-pageIds.forEach(id=>document.getElementById(id).classList.add("hidden"));
-document.getElementById(pageId).classList.remove("hidden");
-window.scrollTo(0,0);
-if(pageId==="clock-page")updateClock();
-if(pageId==="weather-page")loadWeather();
-}
-
-function goHome(){openPage("home-page");}
-
-function getToken(){return localStorage.getItem(TOKEN_KEY);}
-function saveToken(token){localStorage.setItem(TOKEN_KEY,token);}
-function clearToken(){localStorage.removeItem(TOKEN_KEY);}
-
-function showMessage(id,message,success=false){
-const element=document.getElementById(id);
-element.textContent=message;
-element.style.color=success?"#16834a":"#c62828";
-}
-
-async function apiRequest(path,options={}){
-const headers={"Content-Type":"application/json",...(options.headers||{})};
-const response=await fetch(SERVER_URL+path,{...options,headers});
-const text=await response.text();
-let data={};
-try{data=text?JSON.parse(text):{};}
-catch{throw new Error("پاسخ سرور قابل خواندن نیست");}
-if(!response.ok){
-const detail=data.detail;
-throw new Error(typeof detail==="string"?detail:"خطای سرور: "+response.status);
-}
-return data;
-}
-
-async function checkServer(){
-const status=document.getElementById("server-status");
-status.textContent="در حال اتصال...";
-status.className="";
-try{
-const data=await apiRequest("/health");
-if(data.status!=="healthy")throw new Error("پاسخ نامعتبر سرور");
-status.textContent="سرور آنلاین است";
-status.className="online";
-}catch(error){
-status.textContent="اتصال به سرور برقرار نشد";
-status.className="offline";
-console.error(error);
-}
-}
-
-function setButtonsDisabled(disabled){
-document.getElementById("login-btn").disabled=disabled;
-document.getElementById("register-btn").disabled=disabled;
-}
-
-async function register(){
-const username=document.getElementById("username").value.trim();
-const password=document.getElementById("password").value;
-
-if(!username||!password){showMessage("auth-message","نام کاربری و رمز عبور را وارد کنید");return;}
-if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){
-showMessage("auth-message","نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا _ باشد");return;
-}
-if(password.length<8){showMessage("auth-message","رمز عبور باید حداقل ۸ کاراکتر باشد");return;}
-
-setButtonsDisabled(true);
-try{
-await apiRequest("/api/auth/register",{method:"POST",body:JSON.stringify({username,password})});
-showMessage("auth-message","ثبت‌نام موفق بود! اکنون وارد حساب شوید.",true);
-}catch(error){
-showMessage("auth-message","ثبت‌نام ناموفق: "+error.message);
-}finally{setButtonsDisabled(false);}
-}
-
-async function login(){
-const username=document.getElementById("username").value.trim();
-const password=document.getElementById("password").value;
-
-if(!username||!password){showMessage("auth-message","اطلاعات ورود را وارد کنید");return;}
-
-setButtonsDisabled(true);
-try{
-const data=await apiRequest("/api/auth/login",{
-method:"POST",body:JSON.stringify({username,password})
-});
-if(!data.access_token)throw new Error("توکن ورود از سرور دریافت نشد");
-saveToken(data.access_token);
-document.getElementById("password").value="";
-await verifyAccount();
-}catch(error){
-clearToken();
-showMessage("auth-message","ورود ناموفق: "+error.message);
-}finally{setButtonsDisabled(false);}
-}
-
-async function verifyAccount(){
-const token=getToken();
-if(!token){showMessage("account-message","توکن ورود وجود ندارد");return;}
-
-try{
-const data=await apiRequest("/api/auth/me",{
-method:"GET",headers:{"Authorization":"Bearer "+token}
-});
-
-document.getElementById("auth-form").classList.add("hidden");
-document.getElementById("account-panel").classList.remove("hidden");
-
-document.getElementById("account-username").textContent="نام کاربری: "+data.username;
-document.getElementById("account-id").textContent="شناسه حساب: "+data.user_id;
-document.getElementById("account-role").textContent="نقش حساب: "+(data.role==="admin"?"مدیر":"کاربر عادی");
-
-const adminButton=document.getElementById("admin-news-button");
-if(data.role==="admin")adminButton.classList.remove("hidden");
-else adminButton.classList.add("hidden");
-
-showMessage("account-message","حساب شما معتبر است",true);
-
-}catch(error){
-clearToken();
-document.getElementById("account-panel").classList.add("hidden");
-document.getElementById("auth-form").classList.remove("hidden");
-document.getElementById("admin-news-button").classList.add("hidden");
-showMessage("auth-message","اعتبار ورود تأیید نشد: "+error.message);
-}
-}
-
-function logout(){
-clearToken();
-document.getElementById("account-panel").classList.add("hidden");
-document.getElementById("auth-form").classList.remove("hidden");
-document.getElementById("admin-news-button").classList.add("hidden");
-document.getElementById("password").value="";
-showMessage("auth-message","با موفقیت از حساب خارج شدید",true);
-}
-
-// ADMIN NEWS
-
-async function adminRequest(path,method="GET"){
-const token=getToken();
-if(!token)throw new Error("ابتدا وارد حساب مدیر شوید.");
-return apiRequest(path,{
-method,
-headers:{"Authorization":"Bearer "+token}
-});
-}
-
-async function openAdminNews(){
-if(!getToken()){alert("ابتدا وارد حساب شوید.");return;}
-
-try{
-const me=await adminRequest("/api/auth/me");
-if(me.role!=="admin"){
-document.getElementById("admin-news-button").classList.add("hidden");
-throw new Error("دسترسی مدیریت برای این حساب مجاز نیست.");
-}
-openPage("admin-news-page");
-await loadPendingNews();
-}catch(error){
-alert(error.message);
-}
-}
-
-function safeNewsImage(url){
-if(!url)return null;
-try{
-const parsed=new URL(url);
-if(parsed.protocol!=="https:"&&parsed.protocol!=="http:")return null;
-return parsed.href;
-}catch{return null;}
-}
-
-async function loadPendingNews(){
-const list=document.getElementById("pending-news-list");
-list.innerHTML="";
-showMessage("admin-news-message","در حال دریافت اخبار...",true);
-
-try{
-const data=await adminRequest("/api/admin/news/pending");
-const news=Array.isArray(data)?data:(data.news||data.items||[]);
-
-if(news.length===0){
-list.innerHTML='<div class="empty-state">خبری در انتظار تأیید نیست.</div>';
-showMessage("admin-news-message","فهرست اخبار به‌روزرسانی شد.",true);
-return;
-}
-
-news.forEach(item=>{
-const card=document.createElement("div");
-card.className="news-item";
-
-const title=document.createElement("h3");
-title.textContent=item.title||"بدون عنوان";
-
-const content=document.createElement("p");
-content.textContent=item.content||item.text||item.summary||"";
-
-const source=document.createElement("p");
-source.textContent="منبع: "+(item.source_name||"نامشخص");
-
-card.append(title,content,source);
-
-const imageUrl=safeNewsImage(item.image_url||item.image);
-if(imageUrl){
-const img=document.createElement("img");
-img.src=imageUrl;
-img.alt="تصویر خبر";
-img.loading="lazy";
-card.appendChild(img);
-}
-
-if(item.source_url){
-const link=document.createElement("a");
-link.textContent="مشاهده منبع خبر";
-link.href=item.source_url;
-link.target="_blank";
-link.rel="noopener noreferrer";
-card.appendChild(link);
-}
-
-const approve=document.createElement("button");
-approve.textContent="تأیید و انتشار";
-approve.onclick=()=>approveNews(item.id);
-
-const reject=document.createElement("button");
-reject.textContent="رد خبر";
-reject.className="danger";
-reject.onclick=()=>rejectNews(item.id);
-
-card.append(approve,reject);
-list.appendChild(card);
-});
-
-showMessage("admin-news-message","اخبار دریافت شدند.",true);
-
-}catch(error){
-showMessage("admin-news-message","دریافت اخبار ناموفق بود: "+error.message);
-}
-}
-
-async function approveNews(id){
-if(!confirm("این خبر منتشر شود؟"))return;
-try{
-await adminRequest("/api/admin/news/"+encodeURIComponent(id)+"/approve","POST");
-alert("خبر تأیید و منتشر شد.");
-await loadPendingNews();
-}catch(error){alert("خطا در تأیید خبر: "+error.message);}
-}
-
-async function rejectNews(id){
-if(!confirm("این خبر رد شود؟"))return;
-try{
-await adminRequest("/api/admin/news/"+encodeURIComponent(id)+"/reject","POST");
-alert("خبر رد شد.");
-await loadPendingNews();
-}catch(error){alert("خطا در رد خبر: "+error.message);}
-}
-
-// PUBLIC NEWS
-
-async function loadPublicNews(){
-const list=document.getElementById("news-list");
-list.innerHTML='<div class="empty-state">در حال دریافت اخبار...</div>';
-
-try{
-const data=await apiRequest("/api/news");
-const news=Array.isArray(data)?data:(data.news||data.items||[]);
-
-if(news.length===0){
-list.innerHTML='<div class="empty-state">در حال حاضر خبری برای نمایش ثبت نشده است.</div>';
-return;
-}
-
-list.innerHTML="";
-news.forEach(item=>{
-const card=document.createElement("div");
-card.className="news-item";
-
-const title=document.createElement("h3");
-title.textContent=item.title||"بدون عنوان";
-
-const content=document.createElement("p");
-content.textContent=item.content||item.text||item.summary||"";
-
-const date=document.createElement("p");
-date.className="news-date";
-date.textContent=item.created_at||item.published_at||"";
-
-card.append(title,content,date);
-
-const imageUrl=safeNewsImage(item.image_url||item.image);
-if(imageUrl){
-const img=document.createElement("img");
-img.src=imageUrl;
-img.alt="تصویر خبر";
-img.loading="lazy";
-card.appendChild(img);
-}
-
-if(item.source_url){
-const link=document.createElement("a");
-link.href=item.source_url;
-link.target="_blank";
-link.rel="noopener noreferrer";
-link.textContent="منبع خبر";
-card.appendChild(link);
-}
-list.appendChild(card);
-});
-}catch(error){
-list.innerHTML='<div class="empty-state">دریافت اخبار ناموفق بود: '+escapeHtml(error.message)+'</div>';
-}
-}
-
-function escapeHtml(value){
-return String(value).replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-})[char]);
-}
-
-// BUSINESS
-
-function openBusinesses(){
-document.getElementById("business-search").value="";
-searchBusinessCategories();
-openPage("business-page");
-}
-
-const businessCategories={
-"فروشگاه‌ها":"خرید و فروش محصولات و کالاهای مختلف",
-"آرایشگاه‌ها":"معرفی آرایشگاه‌ها و خدمات آرایشی و پیرایشی",
-"نانوایی‌ها":"معرفی نانوایی‌ها و محصولات نانوایی",
-"رستوران و کافه":"معرفی رستوران‌ها، کافه‌ها و مراکز تهیه غذا",
-"آموزشگاه‌ها":"معرفی مراکز آموزشی و آموزشگاه‌های شهر",
-"خدمات فنی":"معرفی تعمیرکاران و ارائه‌دهندگان خدمات فنی",
-"سلامت و درمان":"معرفی مراکز درمانی و خدمات سلامت",
-"ساختمان و املاک":"معرفی خدمات ساختمانی و املاک",
-"حمل‌ونقل":"معرفی خدمات حمل‌ونقل شهری",
-"سایر کسب‌وکارها":"معرفی دیگر کسب‌وکارهای نیشابور"
-};
-
-document.querySelectorAll(".business-category").forEach(category=>{
-category.addEventListener("click",()=>{
-openBusinessCategory(category.querySelector("h4").textContent);
-});
-});
-
-function openBusinessCategory(name){
-document.getElementById("selected-category-title").textContent=name;
-document.getElementById("selected-category-description").textContent=businessCategories[name]||"";
-openPage("business-category-page");
-}
-
-function searchBusinessCategories(){
-const search=document.getElementById("business-search").value.trim().toLowerCase();
-document.querySelectorAll(".business-category").forEach(category=>{
-category.style.display=category.getAttribute("data-name").toLowerCase().includes(search)?"block":"none";
-});
-}
-
-function showBusinessRegistration(){openPage("business-registration-page");}
-
-function prepareBusinessRequest(){
-const name=document.getElementById("business-name").value.trim();
-const type=document.getElementById("business-type").value;
-const owner=document.getElementById("business-owner").value.trim();
-const phone=document.getElementById("business-phone").value.trim();
-const address=document.getElementById("business-address").value.trim();
-
-if(!name||!type||!owner||!phone||!address){
-showMessage("business-form-message","لطفاً اطلاعات ضروری را تکمیل کنید.");return;
-}
-if(!/^09\d{9}$/.test(phone)){
-showMessage("business-form-message","شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد.");return;
-}
-showMessage("business-form-message","اطلاعات اولیه بررسی شد. ارسال واقعی درخواست پس از اتصال API ثبت کسب‌وکار فعال می‌شود.",true);
-}
-
-// CLOCK
-
-function updateClock(){
-const now=new Date();
-const time=new Intl.DateTimeFormat("fa-IR",{
-timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
-}).format(now);
-
-const date=new Intl.DateTimeFormat("fa-IR",{
-timeZone:"Asia/Tehran",weekday:"long",year:"numeric",month:"long",day:"numeric"
-}).format(now);
-
-document.getElementById("home-clock").textContent=time;
-document.getElementById("detail-clock").textContent=time;
-document.getElementById("home-date").textContent=date;
-document.getElementById("detail-date").textContent=date;
-}
+let currentUser=null, currentBusiness=null, selectedBusinessCategory="";
+const pageIds=["home-page","services-page","news-page","admin-news-page","business-page","business-category-page","business-registration-page","admin-business-page","seller-page","clock-page","weather-page"];
+function openPage(pageId){pageIds.forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById(pageId).classList.remove("hidden");window.scrollTo(0,0);if(pageId==="clock-page")updateClock();if(pageId==="weather-page")loadWeather();}
+function goHome(){openPage("home-page")}
+function getToken(){return localStorage.getItem(TOKEN_KEY)}
+function saveToken(token){localStorage.setItem(TOKEN_KEY,token)}
+function clearToken(){localStorage.removeItem(TOKEN_KEY)}
+function showMessage(id,message,success=false){const el=document.getElementById(id);if(!el)return;el.textContent=message;el.style.color=success?"#16834a":"#c62828"}
+async function apiRequest(path,options={}){const headers={"Content-Type":"application/json",...(options.headers||{})};const response=await fetch(SERVER_URL+path,{...options,headers});const text=await response.text();let data={};try{data=text?JSON.parse(text):{}}catch{throw new Error("پاسخ سرور قابل خواندن نیست")}if(!response.ok){const detail=data.detail;throw new Error(typeof detail==="string"?detail:"خطای سرور: "+response.status)}return data}
+async function authRequest(path,method="GET",body){const token=getToken();if(!token)throw new Error("ابتدا وارد حساب شوید.");return apiRequest(path,{method,headers:{"Authorization":"Bearer "+token},...(body===undefined?{}:{body:JSON.stringify(body)})})}
+async function adminRequest(path,method="GET",body){return authRequest(path,method,body)}
+function listFrom(data,key){if(Array.isArray(data))return data;return data?.[key]||data?.items||data?.results||[]}
+function safeNewsImage(url){if(!url)return null;try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+async function checkServer(){const s=document.getElementById("server-status");s.textContent="در حال اتصال...";s.className="";try{const d=await apiRequest("/health");if(d.status!=="healthy")throw Error("پاسخ نامعتبر سرور");s.textContent="سرور آنلاین است";s.className="online"}catch(e){s.textContent="اتصال به سرور برقرار نشد";s.className="offline";console.error(e)}}
+function setButtonsDisabled(v){document.getElementById("login-btn").disabled=v;document.getElementById("register-btn").disabled=v}
+async function register(){const username=document.getElementById("username").value.trim(),password=document.getElementById("password").value;if(!username||!password){showMessage("auth-message","نام کاربری و رمز عبور را وارد کنید");return}if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){showMessage("auth-message","نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا _ باشد");return}if(password.length<8){showMessage("auth-message","رمز عبور باید حداقل ۸ کاراکتر باشد");return}setButtonsDisabled(true);try{await apiRequest("/api/auth/register",{method:"POST",body:JSON.stringify({username,password})});showMessage("auth-message","ثبت‌نام موفق بود! اکنون وارد حساب شوید.",true)}catch(e){showMessage("auth-message","ثبت‌نام ناموفق: "+e.message)}finally{setButtonsDisabled(false)}}
+async function login(){const username=document.getElementById("username").value.trim(),password=document.getElementById("password").value;if(!username||!password){showMessage("auth-message","اطلاعات ورود را وارد کنید");return}setButtonsDisabled(true);try{const d=await apiRequest("/api/auth/login",{method:"POST",body:JSON.stringify({username,password})});if(!d.access_token)throw Error("توکن ورود از سرور دریافت نشد");saveToken(d.access_token);document.getElementById("password").value="";await verifyAccount()}catch(e){clearToken();showMessage("auth-message","ورود ناموفق: "+e.message)}finally{setButtonsDisabled(false)}}
+async function verifyAccount(){if(!getToken()){showMessage("account-message","ابتدا وارد حساب شوید");return}try{const d=await authRequest("/api/auth/me");currentUser=d;document.getElementById("auth-form").classList.add("hidden");document.getElementById("account-panel").classList.remove("hidden");document.getElementById("account-username").textContent="نام کاربری: "+(d.username||"");document.getElementById("account-id").textContent="شناسه حساب: "+(d.user_id??"");document.getElementById("account-role").textContent="نقش حساب: "+(d.role==="admin"?"مدیر":"کاربر عادی");document.getElementById("admin-news-button").classList.toggle("hidden",d.role!=="admin");document.getElementById("admin-business-button").classList.toggle("hidden",d.role!=="admin");showMessage("account-message","حساب شما معتبر است",true);await refreshSellerButton()}catch(e){clearToken();currentUser=null;document.getElementById("account-panel").classList.add("hidden");document.getElementById("auth-form").classList.remove("hidden");["admin-news-button","admin-business-button","seller-panel-button"].forEach(id=>document.getElementById(id).classList.add("hidden"));showMessage("auth-message","اعتبار ورود تأیید نشد: "+e.message)}}
+function logout(){clearToken();currentUser=null;currentBusiness=null;document.getElementById("account-panel").classList.add("hidden");document.getElementById("auth-form").classList.remove("hidden");["admin-news-button","admin-business-button","seller-panel-button"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById("password").value="";showMessage("auth-message","با موفقیت از حساب خارج شدید",true)}
+async function openAdminNews(){try{const me=await authRequest("/api/auth/me");if(me.role!=="admin")throw Error("دسترسی مدیریت مجاز نیست");openPage("admin-news-page");await loadPendingNews()}catch(e){alert(e.message)}}
+async function loadPendingNews(){const list=document.getElementById("pending-news-list");list.innerHTML="";showMessage("admin-news-message","در حال دریافت اخبار...",true);try{const d=await adminRequest("/api/admin/news/pending");const news=listFrom(d,"news");if(!news.length){list.innerHTML='<div class="empty-state">خبری در انتظار تأیید نیست.</div>';showMessage("admin-news-message","فهرست به‌روزرسانی شد.",true);return}news.forEach(item=>{const card=document.createElement("div");card.className="news-item";card.innerHTML="<h3>"+escapeHtml(item.title||"بدون عنوان")+"</h3><p>"+escapeHtml(item.content||item.text||item.summary||"")+"</p><p>منبع: "+escapeHtml(item.source_name||"نامشخص")+"</p>";const img=safeNewsImage(item.image_url||item.image);if(img)card.innerHTML+='<img src="'+escapeHtml(img)+'" alt="تصویر خبر">';if(item.source_url)card.innerHTML+='<a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener">مشاهده منبع خبر</a>';const a=document.createElement("button");a.textContent="تأیید و انتشار";a.onclick=()=>moderateNews(item.id,"approve");const r=document.createElement("button");r.textContent="رد خبر";r.className="danger";r.onclick=()=>moderateNews(item.id,"reject");card.append(a,r);list.append(card)});showMessage("admin-news-message","اخبار دریافت شدند.",true)}catch(e){showMessage("admin-news-message","دریافت اخبار ناموفق بود: "+e.message)}}
+async function moderateNews(id,action){if(!confirm(action==="approve"?"این خبر منتشر شود؟":"این خبر رد شود؟"))return;try{await adminRequest("/api/admin/news/"+encodeURIComponent(id)+"/"+action,"POST");alert(action==="approve"?"خبر تأیید و منتشر شد.":"خبر رد شد.");await loadPendingNews()}catch(e){alert("خطا: "+e.message)}}
+async function loadPublicNews(){const list=document.getElementById("news-list");list.innerHTML='<div class="empty-state">در حال دریافت اخبار...</div>';try{const d=await apiRequest("/api/news"),news=listFrom(d,"news");if(!news.length){list.innerHTML='<div class="empty-state">در حال حاضر خبری برای نمایش ثبت نشده است.</div>';return}list.innerHTML="";news.forEach(item=>{const card=document.createElement("div");card.className="news-item";card.innerHTML="<h3>"+escapeHtml(item.title||"بدون عنوان")+"</h3><p>"+escapeHtml(item.content||item.text||item.summary||"")+"</p><p class='news-date'>"+escapeHtml(item.created_at||item.published_at||"")+"</p>";const img=safeNewsImage(item.image_url||item.image);if(img)card.innerHTML+='<img src="'+escapeHtml(img)+'" alt="تصویر خبر">';if(item.source_url)card.innerHTML+='<a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener">منبع خبر</a>';list.append(card)})}catch(e){list.innerHTML='<div class="empty-state">دریافت اخبار ناموفق بود: '+escapeHtml(e.message)+'</div>'}}
+
+const businessCategories={"فروشگاه‌ها":"خرید و فروش محصولات و کالاهای مختلف","آرایشگاه‌ها":"معرفی آرایشگاه‌ها و خدمات آرایشی و پیرایشی","نانوایی‌ها":"معرفی نانوایی‌ها و محصولات نانوایی","رستوران و کافه":"معرفی رستوران‌ها، کافه‌ها و مراکز تهیه غذا","آموزشگاه‌ها":"معرفی مراکز آموزشی و آموزشگاه‌های شهر","خدمات فنی":"معرفی تعمیرکاران و ارائه‌دهندگان خدمات فنی","سلامت و درمان":"معرفی مراکز درمانی و خدمات سلامت","ساختمان و املاک":"معرفی خدمات ساختمانی و املاک","حمل‌ونقل":"معرفی خدمات حمل‌ونقل شهری","سایر کسب‌وکارها":"معرفی دیگر کسب‌وکارهای نیشابور"};
+document.querySelectorAll(".business-category").forEach(el=>el.addEventListener("click",()=>openBusinessCategory(el.querySelector("h4").textContent)));
+function openBusinesses(){document.getElementById("business-search").value="";searchBusinessCategories();openPage("business-page")}
+function searchBusinessCategories(){const q=document.getElementById("business-search").value.trim().toLowerCase();document.querySelectorAll(".business-category").forEach(el=>el.style.display=el.dataset.name.toLowerCase().includes(q)?"block":"none")}
+function showBusinessRegistration(){if(!getToken()){alert("برای ثبت کسب‌وکار ابتدا وارد حساب کاربری شوید.");return}openPage("business-registration-page")}
+async function submitBusinessRequest(){if(!getToken()){showMessage("business-form-message","ابتدا وارد حساب کاربری شوید.");return}const name=document.getElementById("business-name").value.trim(),category=document.getElementById("business-type").value,phone=document.getElementById("business-phone").value.trim(),address=document.getElementById("business-address").value.trim(),description=document.getElementById("business-description").value.trim(),logo_url=document.getElementById("business-logo").value.trim();if(!name||!category||!phone||!address){showMessage("business-form-message","نام، دسته‌بندی، شماره تماس و آدرس الزامی هستند.");return}if(!/^09\d{9}$/.test(phone)){showMessage("business-form-message","شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد.");return}const btn=document.getElementById("business-submit-btn");btn.disabled=true;try{await authRequest("/api/businesses/register","POST",{name,category,description,phone,address,logo_url});showMessage("business-form-message","درخواست با موفقیت ارسال شد و پس از بررسی مدیر نتیجه مشخص می‌شود.",true);["business-name","business-owner","business-phone","business-address","business-description","business-logo"].forEach(id=>document.getElementById(id).value="");document.getElementById("business-type").value="";}catch(e){showMessage("business-form-message","ارسال درخواست ناموفق بود: "+e.message)}finally{btn.disabled=false}}
+function openBusinessCategory(name){selectedBusinessCategory=name;document.getElementById("selected-category-title").textContent=name;document.getElementById("selected-category-description").textContent=businessCategories[name]||"";openPage("business-category-page");loadCategoryBusinesses(name)}
+async function loadCategoryBusinesses(category){const box=document.getElementById("category-business-list");box.innerHTML='<div class="empty-state">در حال دریافت کسب‌وکارها...</div>';try{const d=await apiRequest("/api/businesses"),all=listFrom(d,"businesses"),items=all.filter(b=>(b.category||"")===category);if(!items.length){box.innerHTML='<div class="empty-state">هنوز کسب‌وکار تأییدشده‌ای در این دسته ثبت نشده است.</div>';return}box.innerHTML="";items.forEach(b=>{const card=document.createElement("div");card.className="business-item";const logo=safeNewsImage(b.logo_url);card.innerHTML=(logo?'<img src="'+escapeHtml(logo)+'" alt="لوگوی کسب‌وکار">':"")+"<h3>"+escapeHtml(b.name||"کسب‌وکار")+(b.is_verified?'<span class="verified">✓ تأییدشده</span>':"")+"</h3><p>"+escapeHtml(b.description||"")+"</p><p>☎ "+escapeHtml(b.phone||"")+"</p><p>📍 "+escapeHtml(b.address||"")+"</p>";const products=document.createElement("button");products.textContent="مشاهده محصولات";products.onclick=()=>showPublicProducts(b.id,b.name);card.append(products);box.append(card)})}catch(e){box.innerHTML='<div class="empty-state">دریافت فهرست ناموفق بود: '+escapeHtml(e.message)+'</div>'}}
+async function showPublicProducts(id,name){const box=document.getElementById("category-business-list");box.innerHTML='<div class="empty-state">در حال دریافت محصولات '+escapeHtml(name)+'...</div>';try{const d=await apiRequest("/api/businesses/"+encodeURIComponent(id)+"/products"),items=listFrom(d,"products");if(!items.length){box.innerHTML='<div class="empty-state">محصولی برای نمایش ثبت نشده است.</div>';return}box.innerHTML='<button class="secondary" onclick="loadCategoryBusinesses(selectedBusinessCategory)">بازگشت به فهرست کسب‌وکارها</button>';items.forEach(p=>{if(p.is_active===false)return;const card=document.createElement("div");card.className="product-item";const img=safeNewsImage(p.image_url);card.innerHTML=(img?'<img src="'+escapeHtml(img)+'" alt="تصویر محصول">':"")+"<h3>"+escapeHtml(p.name||"محصول")+"</h3><p>"+escapeHtml(p.description||"")+"</p><p class='price'>"+escapeHtml(Number(p.price||0).toLocaleString("fa-IR"))+" تومان</p>"+(Number(p.platform_sales||0)>0||p.platform_sale_badge?'<span class="sale-badge">فروش ثبت‌شده در نیشابور پلاس</span>':"");box.append(card)})}catch(e){box.innerHTML='<div class="empty-state">دریافت محصولات ناموفق بود: '+escapeHtml(e.message)+'</div>'}}
+
+async function openAdminBusinesses(){try{const me=await authRequest("/api/auth/me");if(me.role!=="admin")throw Error("دسترسی مدیریت مجاز نیست");openPage("admin-business-page");await loadAdminBusinesses()}catch(e){alert(e.message)}}
+async function loadAdminBusinesses(){const box=document.getElementById("admin-business-list");box.innerHTML="";showMessage("admin-business-message","در حال دریافت درخواست‌ها...",true);try{const d=await adminRequest("/api/admin/businesses");const items=listFrom(d,"businesses");if(!items.length){box.innerHTML='<div class="empty-state">درخواستی برای نمایش وجود ندارد.</div>';showMessage("admin-business-message","فهرست به‌روزرسانی شد.",true);return}items.forEach(b=>{const card=document.createElement("div");card.className="business-item";card.innerHTML="<h3>"+escapeHtml(b.name||"بدون نام")+"</h3><p>دسته: "+escapeHtml(b.category||"")+"</p><p>تلفن: "+escapeHtml(b.phone||"")+"</p><p>آدرس: "+escapeHtml(b.address||"")+"</p><p>"+escapeHtml(b.description||"")+"</p><p>وضعیت: "+escapeHtml(b.status||"نامشخص")+"</p>";if(b.logo_url&&safeNewsImage(b.logo_url))card.innerHTML+='<img src="'+escapeHtml(safeNewsImage(b.logo_url))+'" alt="لوگو">';if(b.status==="pending"||!b.status||b.status==="rejected"){const row=document.createElement("div");row.className="row-actions";const yes=document.createElement("button");yes.textContent="تأیید کسب‌وکار";yes.className="success";yes.onclick=()=>moderateBusiness(b.id,"approve");const no=document.createElement("button");no.textContent="رد درخواست";no.className="danger";no.onclick=()=>moderateBusiness(b.id,"reject");row.append(yes,no);card.append(row)}box.append(card)});showMessage("admin-business-message","فهرست دریافت شد.",true)}catch(e){showMessage("admin-business-message","دریافت درخواست‌ها ناموفق بود: "+e.message)}}
+async function moderateBusiness(id,action){if(!confirm(action==="approve"?"این کسب‌وکار تأیید شود و تیک آبی بگیرد؟":"این درخواست رد شود؟"))return;try{await adminRequest("/api/admin/businesses/"+encodeURIComponent(id)+"/"+action,"POST");alert(action==="approve"?"کسب‌وکار تأیید شد.":"درخواست رد شد.");await loadAdminBusinesses()}catch(e){alert("عملیات ناموفق بود: "+e.message)}}
+
+async function refreshSellerButton(){const btn=document.getElementById("seller-panel-button");btn.classList.add("hidden");if(!getToken())return;try{const d=await authRequest("/api/businesses/my");const b=d.business||d;if(b&&b.id&&(d.seller_panel_enabled===true||b.status==="approved")){currentBusiness=b;btn.classList.remove("hidden")}}catch(e){console.log("Seller panel not available:",e.message)}}
+async function openSellerPanel(){if(!getToken()){alert("ابتدا وارد حساب شوید.");return}openPage("seller-page");await loadSellerPanel()}
+async function loadSellerPanel(){const info=document.getElementById("seller-business-info"),tools=document.getElementById("seller-tools");info.innerHTML='<div class="empty-state">در حال دریافت اطلاعات کسب‌وکار...</div>';tools.classList.add("hidden");try{const d=await authRequest("/api/businesses/my"),b=d.business||d;currentBusiness=b;if(!b||!b.id){info.innerHTML='<div class="empty-state">برای حساب شما کسب‌وکاری ثبت نشده است.<br>از بخش کسب‌وکارهای شهر درخواست ثبت ارسال کنید.</div>';return}if(b.status!=="approved"&&d.seller_panel_enabled!==true){info.innerHTML='<div class="info-box">درخواست کسب‌وکار شما هنوز تأیید نشده است.<br>پس از تأیید مدیر، امکانات پنل فروشنده فعال می‌شود.</div>';return}info.innerHTML='<div class="card"><h3>'+escapeHtml(b.name||"کسب‌وکار")+' <span class="verified">✓ تأییدشده</span></h3><p>'+escapeHtml(b.category||"")+'</p><p>'+escapeHtml(b.address||"")+'</p></div>';tools.classList.remove("hidden");await loadSellerProducts();await loadSales()}catch(e){info.innerHTML='<div class="empty-state">دریافت پنل ناموفق بود: '+escapeHtml(e.message)+'</div>'}}
+async function addProduct(){if(!currentBusiness?.id){showMessage("product-message","کسب‌وکار فعال پیدا نشد.");return}const name=document.getElementById("product-name").value.trim(),description=document.getElementById("product-description").value.trim(),price=Number(document.getElementById("product-price").value),image_url=document.getElementById("product-image").value.trim();if(!name||!Number.isFinite(price)||price<0){showMessage("product-message","نام محصول و قیمت معتبر را وارد کنید.");return}try{await authRequest("/api/businesses/"+currentBusiness.id+"/products","POST",{name,description,price,image_url});showMessage("product-message","محصول ثبت شد.",true);["product-name","product-description","product-price","product-image"].forEach(id=>document.getElementById(id).value="");await loadSellerProducts()}catch(e){showMessage("product-message","ثبت محصول ناموفق بود: "+e.message)}}
+async function loadSellerProducts(){const box=document.getElementById("seller-products"),select=document.getElementById("sale-product");box.innerHTML="";select.innerHTML='<option value="">انتخاب محصول</option>';if(!currentBusiness?.id)return;try{const d=await authRequest("/api/businesses/"+currentBusiness.id+"/products"),items=listFrom(d,"products");if(!items.length){box.innerHTML='<p class="small-muted">هنوز محصولی ثبت نکرده‌اید.</p>';return}items.forEach(p=>{const opt=document.createElement("option");opt.value=p.id;opt.textContent=p.name||("محصول "+p.id);select.append(opt);const card=document.createElement("div");card.className="product-item";card.innerHTML="<h4>"+escapeHtml(p.name||"محصول")+"</h4><p>"+escapeHtml(p.description||"")+"</p><p class='price'>"+Number(p.price||0).toLocaleString("fa-IR")+" تومان</p><p>فروش‌های ثبت‌شده: "+Number(p.platform_sales||0).toLocaleString("fa-IR")+"</p>";box.append(card)})}catch(e){box.textContent="خطا در دریافت محصولات: "+e.message}}
+async function recordSale(){if(!currentBusiness?.id){showMessage("sale-message","کسب‌وکار فعال پیدا نشد.");return}const product_id=document.getElementById("sale-product").value,quantity=Number(document.getElementById("sale-quantity").value),reference=document.getElementById("sale-reference").value.trim();if(!product_id||!Number.isInteger(quantity)||quantity<1){showMessage("sale-message","محصول و تعداد معتبر را انتخاب کنید.");return}if(!reference){showMessage("sale-message","کد یا توضیح مرجع فروش را وارد کنید.");return}try{await authRequest("/api/businesses/"+currentBusiness.id+"/products/"+product_id+"/sales","POST",{quantity,reference});showMessage("sale-message","فروش با موفقیت ثبت شد.",true);document.getElementById("sale-quantity").value="1";document.getElementById("sale-reference").value="";await loadSellerProducts();await loadSales()}catch(e){showMessage("sale-message","ثبت فروش ناموفق بود: "+e.message)}}
+async function loadSales(){const box=document.getElementById("seller-sales");if(!currentBusiness?.id)return;box.innerHTML="در حال دریافت سوابق...";try{const d=await authRequest("/api/businesses/"+currentBusiness.id+"/sales"),items=listFrom(d,"sales");if(!items.length){box.innerHTML='<p class="small-muted">هنوز فروشی ثبت نشده است.</p>';return}box.innerHTML="";items.forEach(s=>{const row=document.createElement("div");row.className="info-box";row.textContent="محصول: "+(s.product_name||s.name||s.product_id||"—")+" | تعداد: "+(s.quantity??"—")+" | مرجع: "+(s.reference||"—")+" | تاریخ: "+(s.created_at||"");box.append(row)})}catch(e){box.textContent="خطا در دریافت سوابق: "+e.message}}
+
+function updateClock(){const now=new Date(),time=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now),date=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);document.getElementById("home-clock").textContent=time;document.getElementById("detail-clock").textContent=time;document.getElementById("home-date").textContent=date;document.getElementById("detail-date").textContent=date}
 setInterval(updateClock,1000);
-
-// WEATHER
-
-function openWeather(){openPage("weather-page");}
-
-function weatherDescription(code){
-if(code===0)return["آسمان صاف","☀️"];
-if(code===1)return["عمدتاً صاف","🌤️"];
-if(code===2)return["نیمه‌ابری","⛅"];
-if(code===3)return["ابری","☁️"];
-if([45,48].includes(code))return["مه‌آلود","🌫️"];
-if([51,53,55,56,57].includes(code))return["نم‌نم باران","🌦️"];
-if([61,63,65,66,67,80,81,82].includes(code))return["بارانی","🌧️"];
-if([71,73,75,77,85,86].includes(code))return["برفی","🌨️"];
-if([95,96,99].includes(code))return["طوفان تندری","⛈️"];
-return["وضعیت نامشخص","🌤️"];
-}
-
-async function loadWeather(){
-document.getElementById("detail-weather-description").textContent="در حال دریافت اطلاعات هوا...";
-try{
-const url="https://api.open-meteo.com/v1/forecast?latitude=36.2133&longitude=58.7964&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTehran";
-const response=await fetch(url);
-if(!response.ok)throw new Error("دریافت اطلاعات هوا ناموفق بود");
-
-const data=await response.json();
-const current=data.current;
-const temp=Math.round(current.temperature_2m);
-const feels=Math.round(current.apparent_temperature);
-const humidity=current.relative_humidity_2m;
-const wind=current.wind_speed_10m;
-const description=weatherDescription(current.weather_code);
-
-document.getElementById("home-temperature").textContent=temp+"°";
-document.getElementById("home-weather-description").textContent=description[0];
-document.getElementById("detail-temperature").textContent=temp+"°";
-document.getElementById("detail-weather-description").textContent=description[0];
-document.getElementById("detail-weather-icon").textContent=description[1];
-document.getElementById("weather-feels").textContent="دمای احساسی: "+feels+" درجه";
-document.getElementById("weather-wind").textContent="سرعت باد: "+wind+" کیلومتر بر ساعت";
-document.getElementById("weather-humidity").textContent="رطوبت: "+humidity+" درصد";
-document.getElementById("weather-updated").textContent="آخرین دریافت: "+new Date().toLocaleTimeString("fa-IR");
-
-}catch(error){
-document.getElementById("home-temperature").textContent="--°";
-document.getElementById("home-weather-description").textContent="اطلاعات آب‌وهوا در دسترس نیست";
-document.getElementById("detail-weather-description").textContent="دریافت اطلاعات آب‌وهوا ناموفق بود. اتصال اینترنت را بررسی کنید.";
-console.error("Weather error:",error);
-}
-}
-
-// INITIALIZATION
-
-async function initialize(){
-updateClock();
-loadWeather();
-await checkServer();
-if(getToken())await verifyAccount();
-}
-
+function openWeather(){openPage("weather-page")}
+function weatherDescription(code){if(code===0)return["آسمان صاف","☀️"];if(code===1)return["عمدتاً صاف","🌤️"];if(code===2)return["نیمه‌ابری","⛅"];if(code===3)return["ابری","☁️"];if([45,48].includes(code))return["مه‌آلود","🌫️"];if([51,53,55,56,57].includes(code))return["نم‌نم باران","🌦️"];if([61,63,65,66,67,80,81,82].includes(code))return["بارانی","🌧️"];if([71,73,75,77,85,86].includes(code))return["برفی","🌨️"];if([95,96,99].includes(code))return["طوفان تندری","⛈️"];return["وضعیت نامشخص","🌤️"]}
+async function loadWeather(){document.getElementById("detail-weather-description").textContent="در حال دریافت اطلاعات هوا...";try{const url="https://api.open-meteo.com/v1/forecast?latitude=36.2133&longitude=58.7964&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTehran",r=await fetch(url);if(!r.ok)throw Error("دریافت اطلاعات هوا ناموفق بود");const c=(await r.json()).current,temp=Math.round(c.temperature_2m),feels=Math.round(c.apparent_temperature),desc=weatherDescription(c.weather_code);document.getElementById("home-temperature").textContent=temp+"°";document.getElementById("home-weather-description").textContent=desc[0];document.getElementById("detail-temperature").textContent=temp+"°";document.getElementById("detail-weather-description").textContent=desc[0];document.getElementById("detail-weather-icon").textContent=desc[1];document.getElementById("weather-feels").textContent="دمای احساسی: "+feels+" درجه";document.getElementById("weather-wind").textContent="سرعت باد: "+c.wind_speed_10m+" کیلومتر بر ساعت";document.getElementById("weather-humidity").textContent="رطوبت: "+c.relative_humidity_2m+" درصد";document.getElementById("weather-updated").textContent="آخرین دریافت: "+new Date().toLocaleTimeString("fa-IR")}catch(e){document.getElementById("home-temperature").textContent="--°";document.getElementById("home-weather-description").textContent="اطلاعات آب‌وهوا در دسترس نیست";document.getElementById("detail-weather-description").textContent="دریافت اطلاعات آب‌وهوا ناموفق بود. اتصال اینترنت را بررسی کنید.";console.error(e)}}
+async function initialize(){updateClock();loadWeather();await checkServer();if(getToken())await verifyAccount()}
 initialize();
 </script>
 </body>

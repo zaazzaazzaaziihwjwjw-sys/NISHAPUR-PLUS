@@ -15,6 +15,25 @@ android {
         versionName '1.0'
     }
 
+    signingConfigs {
+        release {
+            def storePass = System.getenv("KEYSTORE_PASSWORD")
+            def keyAliasValue = System.getenv("KEY_ALIAS") ?: "nishapurplus"
+
+            storeFile file("${rootProject.projectDir}/release-keystore.jks")
+            storePassword storePass
+            keyAlias keyAliasValue
+            keyPassword storePass
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
     sourceSets {
         main {
             manifest.srcFile 'src/main/AndroidManifest.xml'

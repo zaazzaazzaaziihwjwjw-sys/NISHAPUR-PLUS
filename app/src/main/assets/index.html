@@ -7,15 +7,15 @@
 <title>NISHAPUR PLUS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,sans-serif;background:#f2f6fb;color:#17243a;text-align:center}
-header{background:linear-gradient(135deg,#071d43,#1255a0);color:#fff;padding:22px 14px;position:relative;overflow:hidden}
+body{margin:0;font-family:Tahoma,sans-serif;background:var(--app-bg,#f2f6fb);color:#17243a;text-align:center}
+header{background:linear-gradient(135deg,var(--header-color,#071d43),var(--primary-color,#1255a0));color:#fff;padding:22px 14px;position:relative;overflow:hidden}
 header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #70d8ff;border-radius:50%;opacity:.25;left:-75px;top:-125px}
 header h1{font-size:27px;margin:5px}
 header p{margin:7px 0 0;color:#d9efff}
 main{padding:12px;max-width:720px;margin:auto}
 .card,.culture-section{background:#fff;padding:17px;margin:13px 0;border-radius:16px;box-shadow:0 3px 13px rgba(0,0,0,.065)}
 input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd7e5;border-radius:9px;font-size:15px;text-align:right;font-family:inherit}
-button{width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:#123b70;color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+button{width:100%;padding:12px;margin-top:8px;border:0;border-radius:9px;background:var(--button-color,var(--primary-color,#123b70));color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
 button.secondary{background:#64748b}button.danger{background:#c62828}button.success{background:#16834a}button:disabled{opacity:.55}
 .hidden{display:none!important}
 #server-status{font-weight:bold;color:#777}.online{color:#16834a!important}.offline{color:#c62828!important}
@@ -55,6 +55,16 @@ footer{color:#718096;font-size:12px;padding:20px}
 .cloud-account #account-panel h3{font-size:11px;margin:2px}
 .cloud-account #account-panel button{font-size:9px}
 .culture-section{padding:14px;overflow:hidden}
+:root{--primary-color:#123b70;--app-bg:#f2f6fb;--header-color:#071d43;--button-color:#123b70}
+.seasonal-banner{position:relative;overflow:hidden;margin:13px 0;padding:22px 14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#075985,#0e7490);box-shadow:0 5px 18px #123b7020}
+.seasonal-banner h2{margin:8px 0;font-size:22px}.seasonal-banner p{margin:6px 0;line-height:1.9}
+.seasonal-art{font-size:42px;letter-spacing:5px;margin:3px 0 8px}
+.seasonal-banner img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin:0 auto 10px}
+.theme-preview{border:2px dashed #b7c9dc;border-radius:13px;padding:12px;margin-top:12px;background:#f7fbff}
+.theme-color-row{display:grid;grid-template-columns:1fr 65px;align-items:center;gap:8px;text-align:right}
+.theme-color-row input[type=color]{height:43px;padding:3px}
+.theme-help{font-size:12px;line-height:1.9;color:#64748b}
+
 .culture-title{color:#123b70;margin:5px 0 12px}
 .auto-scroll{overflow:hidden;direction:rtl;padding:7px 0}
 .scroll-track{display:flex;gap:12px;width:max-content;animation:scroll-cards 38s linear infinite}
@@ -73,7 +83,7 @@ footer{color:#718096;font-size:12px;padding:20px}
 <header><h1>نیشابور پلاس</h1><p>شهر هوشمند، زندگی آسان‌تر</p></header>
 <main>
 <section id="home-page">
-<div class="card"><h2>به نیشابور پلاس خوش آمدید</h2><p>همراه هوشمند شهر فیروزه‌ای</p></div>
+<div class="card"><h2>به نیشابور پلاس خوش آمدید</h2><p>همراه هوشمند شهر فیروزه‌ای</p></div>\n<div id="seasonal-banner" class="seasonal-banner hidden" aria-live="polite"><div id="seasonal-art" class="seasonal-art">🌸 ✨ 🌿</div><img id="seasonal-image" class="hidden" alt="تصویر مناسبت"><h2 id="seasonal-title">عید نوروز مبارک</h2><p id="seasonal-subtitle">بهار، نو شدن و شادی در شهر فیروزه‌ای</p></div>
 
 <div class="top-widgets">
 <div class="mini-widget cloud-account" id="auth-card">
@@ -89,6 +99,7 @@ footer{color:#718096;font-size:12px;padding:20px}
 <div class="account-info"><h3>حساب شما</h3><p id="account-username"></p><p id="account-id"></p><p id="account-role"></p></div>
 <button id="admin-news-button" class="hidden" onclick="openAdminNews()">مدیریت اخبار</button>
 <button id="admin-business-button" class="hidden" onclick="openAdminBusinesses()">مدیریت کسب‌وکار</button>
+<button id="admin-theme-button" class="hidden" onclick="openAdminTheme()">مدیریت پوسته و مناسبت‌ها</button>
 <button id="seller-panel-button" class="hidden" onclick="openSellerPanel()">پنل فروشنده</button>
 <button class="secondary" onclick="verifyAccount()">بررسی حساب</button>
 <button class="danger" onclick="logout()">خروج</button>
@@ -168,6 +179,34 @@ footer{color:#718096;font-size:12px;padding:20px}
 <section id="clock-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🕒 ساعت نیشابور</h2><p>زمان رسمی ایران</p></div><div class="card"><div class="big-clock" id="detail-clock">--:--:--</div><h3 id="detail-date">در حال دریافت تاریخ...</h3><p>منطقه زمانی: Asia/Tehran</p></div></section>
 
 <section id="weather-page" class="hidden"><button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button><div class="page-header"><h2>🌤️ آب‌وهوای نیشابور</h2><p>وضعیت هوا در شهر نیشابور</p></div><div class="card"><div class="weather-icon" id="detail-weather-icon">🌤️</div><div class="weather-temperature" id="detail-temperature">--°</div><h3 id="detail-weather-description">در حال دریافت اطلاعات...</h3><p id="weather-feels">دمای احساسی: --</p><p id="weather-wind">سرعت باد: --</p><p id="weather-humidity">رطوبت: --</p><p class="message" id="weather-updated"></p><button class="secondary" onclick="loadWeather()">به‌روزرسانی آب‌وهوا</button></div></section>
+
+<section id="admin-theme-page" class="hidden">
+<button class="secondary back-button" onclick="goHome()">بازگشت به صفحه اصلی</button>
+<div class="page-header"><h2>🎨 مدیریت پوسته و مناسبت‌ها</h2><p>تنظیم ظاهر سراسری نیشابور پلاس برای همه کاربران</p></div>
+<div class="card">
+<p class="admin-label">این تنظیمات پس از ذخیره برای تمام کاربران اعمال می‌شود.</p>
+<label for="theme-name">انتخاب پوسته</label>
+<select id="theme-name" onchange="updateThemePreview()">
+<option value="normal">عادی</option><option value="nowruz">نوروز</option><option value="yalda">شب یلدا</option><option value="ramadan">ماه رمضان</option><option value="summer">تابستان</option>
+</select>
+<label><input id="theme-enabled" type="checkbox" checked style="width:auto;margin-left:7px">فعال‌سازی پوسته و بنر مناسبتی</label>
+<h3>رنگ‌های پوسته</h3>
+<div class="theme-color-row"><label for="theme-primary">رنگ اصلی</label><input id="theme-primary" type="color" value="#123b70"></div>
+<div class="theme-color-row"><label for="theme-background">رنگ پس‌زمینه</label><input id="theme-background" type="color" value="#f2f6fb"></div>
+<div class="theme-color-row"><label for="theme-header">رنگ سربرگ</label><input id="theme-header" type="color" value="#071d43"></div>
+<div class="theme-color-row"><label for="theme-button">رنگ دکمه‌ها</label><input id="theme-button" type="color" value="#123b70"></div>
+<h3>بنر صفحه اصلی</h3>
+<input id="theme-title" type="text" maxlength="90" placeholder="عنوان مناسبت؛ مثال: عید نوروز مبارک" oninput="updateThemePreview()">
+<input id="theme-subtitle" type="text" maxlength="180" placeholder="متن کوتاه زیر عنوان" oninput="updateThemePreview()">
+<input id="theme-image" type="url" placeholder="لینک تصویر بنر (اختیاری؛ باید با https شروع شود)">
+<p class="theme-help">برای نوروز می‌توانی تصویر سفره هفت‌سین قرار بدهی. برای یلدا، رمضان و تابستان هم تصویر دلخواه مناسب همان مناسبت را وارد کن. اگر تصویر وارد نکنی، طرح نمادین داخل برنامه نمایش داده می‌شود.</p>
+<div class="theme-preview"><strong>پیش‌نمایش</strong><div id="theme-preview-art" class="seasonal-art">🌸 ✨ 🌿</div><h3 id="theme-preview-title">عید نوروز مبارک</h3><p id="theme-preview-subtitle">بهار، نو شدن و شادی در شهر فیروزه‌ای</p></div>
+<button id="theme-save-button" onclick="saveGlobalTheme()">ذخیره و اعمال برای همه کاربران</button>
+<button class="danger" onclick="disableGlobalTheme()">غیرفعال‌کردن پوسته مناسبتی</button>
+<p id="admin-theme-message" class="message"></p>
+</div>
+</section>
+
 </main>
 <footer>NISHAPUR PLUS · شهر هوشمند، زندگی آسان‌تر</footer>
 
@@ -175,7 +214,7 @@ footer{color:#718096;font-size:12px;padding:20px}
 const SERVER_URL="https://nishapur-plus-backend1.onrender.com";
 const TOKEN_KEY="nishapur_session_token";
 let currentUser=null,currentBusiness=null,selectedBusinessCategory="";
-const pageIds=["home-page","services-page","news-page","admin-news-page","business-page","business-category-page","business-registration-page","admin-business-page","seller-page","clock-page","weather-page"];
+const pageIds=["home-page","services-page","news-page","admin-news-page","business-page","business-category-page","business-registration-page","admin-business-page","seller-page","clock-page","weather-page","admin-theme-page"];
 
 function openPage(id){pageIds.forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="clock-page")updateClock();if(id==="weather-page")loadWeather()}
 function goHome(){openPage("home-page")}
@@ -194,8 +233,8 @@ async function checkServer(){const s=document.getElementById("server-status");s.
 function setButtonsDisabled(v){document.getElementById("login-btn").disabled=v;document.getElementById("register-btn").disabled=v}
 async function register(){const username=document.getElementById("username").value.trim(),password=document.getElementById("password").value;if(!username||!password)return showMessage("auth-message","نام کاربری و رمز عبور را وارد کنید");if(!/^[a-zA-Z0-9_]{3,24}$/.test(username))return showMessage("auth-message","نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا _ باشد");if(password.length<8)return showMessage("auth-message","رمز عبور باید حداقل ۸ کاراکتر باشد");setButtonsDisabled(true);try{await apiRequest("/api/auth/register",{method:"POST",body:JSON.stringify({username,password})});showMessage("auth-message","ثبت‌نام موفق بود! اکنون وارد حساب شوید.",true)}catch(e){showMessage("auth-message","ثبت‌نام ناموفق: "+e.message)}finally{setButtonsDisabled(false)}}
 async function login(){const username=document.getElementById("username").value.trim(),password=document.getElementById("password").value;if(!username||!password)return showMessage("auth-message","اطلاعات ورود را وارد کنید");setButtonsDisabled(true);try{const d=await apiRequest("/api/auth/login",{method:"POST",body:JSON.stringify({username,password})});if(!d.access_token)throw Error("توکن ورود از سرور دریافت نشد");saveToken(d.access_token);document.getElementById("password").value="";await verifyAccount()}catch(e){showMessage("auth-message","ورود ناموفق: "+e.message)}finally{setButtonsDisabled(false)}}
-async function verifyAccount(){if(!getToken())return showMessage("account-message","ابتدا وارد حساب شوید");try{const d=await authRequest("/api/auth/me");currentUser=d;document.getElementById("auth-form").classList.add("hidden");document.getElementById("account-panel").classList.remove("hidden");document.getElementById("account-username").textContent="نام کاربری: "+(d.username||"");document.getElementById("account-id").textContent="شناسه حساب: "+(d.user_id??"");document.getElementById("account-role").textContent="نقش حساب: "+(d.role==="admin"?"مدیر":"کاربر عادی");["admin-news-button","admin-business-button"].forEach(id=>document.getElementById(id).classList.toggle("hidden",d.role!=="admin"));showMessage("account-message","حساب شما معتبر است",true);await refreshSellerButton()}catch(e){if(e.status===401){clearToken();currentUser=null;currentBusiness=null;document.getElementById("account-panel").classList.add("hidden");document.getElementById("auth-form").classList.remove("hidden");["admin-news-button","admin-business-button","seller-panel-button"].forEach(id=>document.getElementById(id).classList.add("hidden"));showMessage("auth-message","نشست ورود منقضی شده است. لطفاً دوباره وارد شوید.");return}document.getElementById("auth-form").classList.add("hidden");document.getElementById("account-panel").classList.remove("hidden");document.getElementById("account-username").textContent="حساب ذخیره‌شده در دستگاه";document.getElementById("account-id").textContent="";document.getElementById("account-role").textContent="وضعیت حساب هنوز از سرور بررسی نشده است";showMessage("account-message","اتصال موقتاً برقرار نیست؛ اطلاعات ورود شما حفظ شده است. بعداً دوباره بررسی کنید.");console.log(e)}}
-function logout(){if(!confirm("آیا مطمئن هستید که می‌خواهید از حساب خارج شوید؟"))return;clearToken();currentUser=null;currentBusiness=null;document.getElementById("account-panel").classList.add("hidden");document.getElementById("auth-form").classList.remove("hidden");["admin-news-button","admin-business-button","seller-panel-button"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById("password").value="";showMessage("auth-message","با موفقیت از حساب خارج شدید",true)}
+async function verifyAccount(){if(!getToken())return showMessage("account-message","ابتدا وارد حساب شوید");try{const d=await authRequest("/api/auth/me");currentUser=d;document.getElementById("auth-form").classList.add("hidden");document.getElementById("account-panel").classList.remove("hidden");document.getElementById("account-username").textContent="نام کاربری: "+(d.username||"");document.getElementById("account-id").textContent="شناسه حساب: "+(d.user_id??"");document.getElementById("account-role").textContent="نقش حساب: "+(d.role==="admin"?"مدیر":"کاربر عادی");["admin-news-button","admin-business-button","admin-theme-button"].forEach(id=>document.getElementById(id).classList.toggle("hidden",d.role!=="admin"));showMessage("account-message","حساب شما معتبر است",true);await refreshSellerButton()}catch(e){if(e.status===401){clearToken();currentUser=null;currentBusiness=null;document.getElementById("account-panel").classList.add("hidden");document.getElementById("auth-form").classList.remove("hidden");["admin-news-button","admin-business-button","admin-theme-button","seller-panel-button"].forEach(id=>document.getElementById(id).classList.add("hidden"));showMessage("auth-message","نشست ورود منقضی شده است. لطفاً دوباره وارد شوید.");return}document.getElementById("auth-form").classList.add("hidden");document.getElementById("account-panel").classList.remove("hidden");document.getElementById("account-username").textContent="حساب ذخیره‌شده در دستگاه";document.getElementById("account-id").textContent="";document.getElementById("account-role").textContent="وضعیت حساب هنوز از سرور بررسی نشده است";showMessage("account-message","اتصال موقتاً برقرار نیست؛ اطلاعات ورود شما حفظ شده است. بعداً دوباره بررسی کنید.");console.log(e)}}
+function logout(){if(!confirm("آیا مطمئن هستید که می‌خواهید از حساب خارج شوید؟"))return;clearToken();currentUser=null;currentBusiness=null;document.getElementById("account-panel").classList.add("hidden");document.getElementById("auth-form").classList.remove("hidden");["admin-news-button","admin-business-button","admin-theme-button","seller-panel-button"].forEach(id=>document.getElementById(id).classList.add("hidden"));document.getElementById("password").value="";showMessage("auth-message","با موفقیت از حساب خارج شدید",true)}
 
 async function openAdminNews(){try{const me=await authRequest("/api/auth/me");if(me.role!=="admin")throw Error("دسترسی مدیریت مجاز نیست");openPage("admin-news-page");await loadPendingNews()}catch(e){alert(e.message)}}
 async function loadPendingNews(){const list=document.getElementById("pending-news-list");list.innerHTML="";showMessage("admin-news-message","در حال دریافت اخبار...",true);try{const d=await adminRequest("/api/admin/news/pending"),news=listFrom(d,"news");if(!news.length){list.innerHTML='<div class="empty-state">خبری در انتظار تأیید نیست.</div>';return showMessage("admin-news-message","فهرست به‌روزرسانی شد.",true)}news.forEach(item=>{const c=document.createElement("div");c.className="news-item";c.innerHTML="<h3>"+escapeHtml(item.title||"بدون عنوان")+"</h3><p>"+escapeHtml(item.content||item.text||item.summary||"")+"</p><p>منبع: "+escapeHtml(item.source_name||"نامشخص")+"</p>";const img=safeNewsImage(item.image_url||item.image);if(img)c.innerHTML+='<img src="'+escapeHtml(img)+'" alt="تصویر خبر">';if(item.source_url)c.innerHTML+='<a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener">مشاهده منبع خبر</a>';const a=document.createElement("button");a.textContent="تأیید و انتشار";a.onclick=()=>moderateNews(item.id,"approve");const r=document.createElement("button");r.textContent="رد خبر";r.className="danger";r.onclick=()=>moderateNews(item.id,"reject");c.append(a,r);list.append(c)});showMessage("admin-news-message","اخبار دریافت شدند.",true)}catch(e){showMessage("admin-news-message","دریافت اخبار ناموفق بود: "+e.message)}}
@@ -231,7 +270,111 @@ setInterval(updateClock,1000);
 function openWeather(){openPage("weather-page")}
 function weatherDescription(code){if(code===0)return["آسمان صاف","☀️"];if(code===1)return["عمدتاً صاف","🌤️"];if(code===2)return["نیمه‌ابری","⛅"];if(code===3)return["ابری","☁️"];if([45,48].includes(code))return["مه‌آلود","🌫️"];if([51,53,55,56,57].includes(code))return["نم‌نم باران","🌦️"];if([61,63,65,66,67,80,81,82].includes(code))return["بارانی","🌧️"];if([71,73,75,77,85,86].includes(code))return["برفی","🌨️"];if([95,96,99].includes(code))return["طوفان تندری","⛈️"];return["وضعیت نامشخص","🌤️"]}
 async function loadWeather(){document.getElementById("detail-weather-description").textContent="در حال دریافت اطلاعات هوا...";try{const url="https://api.open-meteo.com/v1/forecast?latitude=36.2133&longitude=58.7964&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTehran",r=await fetch(url);if(!r.ok)throw Error("دریافت اطلاعات هوا ناموفق بود");const c=(await r.json()).current,temp=Math.round(c.temperature_2m),feels=Math.round(c.apparent_temperature),desc=weatherDescription(c.weather_code);document.getElementById("home-temperature").textContent=temp+"°";document.getElementById("home-weather-description").textContent=desc[0];document.getElementById("detail-temperature").textContent=temp+"°";document.getElementById("detail-weather-description").textContent=desc[0];document.getElementById("detail-weather-icon").textContent=desc[1];document.getElementById("weather-feels").textContent="دمای احساسی: "+feels+" درجه";document.getElementById("weather-wind").textContent="سرعت باد: "+c.wind_speed_10m+" کیلومتر بر ساعت";document.getElementById("weather-humidity").textContent="رطوبت: "+c.relative_humidity_2m+" درصد";document.getElementById("weather-updated").textContent="آخرین دریافت: "+new Date().toLocaleTimeString("fa-IR")}catch(e){document.getElementById("home-temperature").textContent="--°";document.getElementById("home-weather-description").textContent="اطلاعات آب‌وهوا در دسترس نیست";document.getElementById("detail-weather-description").textContent="دریافت اطلاعات آب‌وهوا ناموفق بود. اتصال اینترنت را بررسی کنید.";console.error(e)}}
-async function initialize(){updateClock();loadWeather();await checkServer();if(getToken())await verifyAccount()}
+
+const THEME_DEFAULTS={
+ normal:{title:"",subtitle:"",art:"🏛️ 💠 ✨",colors:{primary:"#123b70",background:"#f2f6fb",header:"#071d43",button:"#123b70"}},
+ nowruz:{title:"عید نوروز مبارک",subtitle:"بهار، نو شدن و شادی در شهر فیروزه‌ای",art:"🌱 🪞 🍎 🌷 🕯️ 🌿",colors:{primary:"#087f65",background:"#f1faf5",header:"#075b4b",button:"#087f65"}},
+ yalda:{title:"شب یلدا مبارک",subtitle:"شبی گرم در کنار خانواده و خاطره‌های شیرین",art:"🍉 ❤️ 🍇 ✨ 📚",colors:{primary:"#9f1239",background:"#fff5f5",header:"#4c1028",button:"#9f1239"}},
+ ramadan:{title:"ماه رمضان مبارک",subtitle:"ماه آرامش، مهربانی و نیایش",art:"🌙 🕌 🏮 ✨",colors:{primary:"#176b57",background:"#f3faf6",header:"#103b35",button:"#176b57"}},
+ summer:{title:"تابستانی پرنشاط",subtitle:"روزهایی روشن در شهر فیروزه‌ای نیشابور",art:"☀️ 🌻 💠 🍃",colors:{primary:"#087eaa",background:"#f0faff",header:"#075985",button:"#087eaa"}}
+};
+let activeThemeConfig=null;
+function themeSafeColor(v,fallback){return typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)?v:fallback}
+function themeText(id,value){const el=document.getElementById(id);if(el)el.textContent=value||""}
+function themeArt(name){return (THEME_DEFAULTS[name]||THEME_DEFAULTS.normal).art}
+function applyGlobalTheme(config){
+ const c=config||{},name=THEME_DEFAULTS[c.theme]?c.theme:"normal",enabled=c.enabled===true;
+ activeThemeConfig=c;
+ const preset=THEME_DEFAULTS[name],colors=c.colors||{};
+ const primary=themeSafeColor(colors.primary,preset.colors.primary);
+ const background=themeSafeColor(colors.background,preset.colors.background);
+ const header=themeSafeColor(colors.header,preset.colors.header);
+ const button=themeSafeColor(colors.button,preset.colors.button);
+ document.documentElement.style.setProperty("--primary-color",primary);
+ document.documentElement.style.setProperty("--app-bg",background);
+ document.documentElement.style.setProperty("--header-color",header);
+ document.documentElement.style.setProperty("--button-color",button);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",primary);
+ const banner=document.getElementById("seasonal-banner");
+ const title=c.banner_title||preset.title,subtitle=c.banner_subtitle||preset.subtitle;
+ themeText("seasonal-title",title);themeText("seasonal-subtitle",subtitle);themeText("seasonal-art",themeArt(name));
+ const image=document.getElementById("seasonal-image"),url=safeNewsImage(c.banner_image);
+ if(url&&enabled){image.src=url;image.classList.remove("hidden");document.getElementById("seasonal-art").classList.add("hidden")}
+ else{image.removeAttribute("src");image.classList.add("hidden");document.getElementById("seasonal-art").classList.remove("hidden")}
+ banner.classList.toggle("hidden",!enabled||name==="normal");
+}
+function fillThemeForm(c){
+ const name=THEME_DEFAULTS[c.theme]?c.theme:"normal",preset=THEME_DEFAULTS[name],colors=c.colors||{};
+ document.getElementById("theme-name").value=name;
+ document.getElementById("theme-enabled").checked=c.enabled===true;
+ document.getElementById("theme-primary").value=themeSafeColor(colors.primary,preset.colors.primary);
+ document.getElementById("theme-background").value=themeSafeColor(colors.background,preset.colors.background);
+ document.getElementById("theme-header").value=themeSafeColor(colors.header,preset.colors.header);
+ document.getElementById("theme-button").value=themeSafeColor(colors.button,preset.colors.button);
+ document.getElementById("theme-title").value=c.banner_title||preset.title;
+ document.getElementById("theme-subtitle").value=c.banner_subtitle||preset.subtitle;
+ document.getElementById("theme-image").value=c.banner_image||"";
+ updateThemePreview();
+}
+function updateThemePreview(){
+ const name=document.getElementById("theme-name").value,preset=THEME_DEFAULTS[name]||THEME_DEFAULTS.normal;
+ themeText("theme-preview-art",themeArt(name));
+ themeText("theme-preview-title",document.getElementById("theme-title").value||preset.title);
+ themeText("theme-preview-subtitle",document.getElementById("theme-subtitle").value||preset.subtitle);
+}
+async function loadGlobalTheme(){
+ try{const d=await apiRequest("/api/theme");applyGlobalTheme(d.settings||d.theme_settings||d)}
+ catch(e){console.warn("Theme settings unavailable:",e.message);applyGlobalTheme({enabled:false,theme:"normal"})}
+}
+async function openAdminTheme(){
+ try{
+  const me=await authRequest("/api/auth/me");
+  if(me.role!=="admin")throw Error("فقط مدیر اصلی اجازه تغییر پوسته را دارد.");
+  openPage("admin-theme-page");
+  showMessage("admin-theme-message","در حال دریافت تنظیمات پوسته...",true);
+  const d=await adminRequest("/api/admin/theme"),c=d.settings||d.theme_settings||d;
+  fillThemeForm(c);
+  showMessage("admin-theme-message","تنظیمات فعلی دریافت شد.",true);
+ }catch(e){showMessage("admin-theme-message","دریافت تنظیمات ناموفق بود: "+e.message);if(e.status===401)alert(e.message)}
+}
+async function saveGlobalTheme(){
+ const name=document.getElementById("theme-name").value,preset=THEME_DEFAULTS[name]||THEME_DEFAULTS.normal;
+ const image=document.getElementById("theme-image").value.trim();
+ if(image&&!safeNewsImage(image))return showMessage("admin-theme-message","لینک تصویر باید یک نشانی معتبر http یا https باشد.");
+ const payload={
+  enabled:document.getElementById("theme-enabled").checked,
+  theme:name,
+  colors:{
+   primary:themeSafeColor(document.getElementById("theme-primary").value,preset.colors.primary),
+   background:themeSafeColor(document.getElementById("theme-background").value,preset.colors.background),
+   header:themeSafeColor(document.getElementById("theme-header").value,preset.colors.header),
+   button:themeSafeColor(document.getElementById("theme-button").value,preset.colors.button)
+  },
+  banner_title:document.getElementById("theme-title").value.trim()||preset.title,
+  banner_subtitle:document.getElementById("theme-subtitle").value.trim()||preset.subtitle,
+  banner_image:image
+ };
+ const btn=document.getElementById("theme-save-button");btn.disabled=true;
+ try{
+  const d=await adminRequest("/api/admin/theme","PUT",payload);
+  const saved=d.settings||d.theme_settings||d;
+  applyGlobalTheme(Object.keys(saved||{}).length?saved:payload);
+  fillThemeForm(activeThemeConfig);
+  showMessage("admin-theme-message","پوسته با موفقیت ذخیره شد و برای همه کاربران اعمال شد.",true);
+ }catch(e){showMessage("admin-theme-message","ذخیره پوسته ناموفق بود: "+e.message)}
+ finally{btn.disabled=false}
+}
+async function disableGlobalTheme(){
+ if(!confirm("پوسته مناسبتی برای همه کاربران غیرفعال شود؟"))return;
+ try{
+  const d=await adminRequest("/api/admin/theme/disable","POST");
+  const c=d.settings||d.theme_settings||{enabled:false,theme:"normal"};
+  applyGlobalTheme(c);fillThemeForm(c);
+  showMessage("admin-theme-message","پوسته مناسبتی برای همه کاربران غیرفعال شد.",true);
+ }catch(e){showMessage("admin-theme-message","غیرفعال‌سازی ناموفق بود: "+e.message)}
+}
+
+async function initialize(){updateClock();loadWeather();loadGlobalTheme();await checkServer();if(getToken())await verifyAccount()}
 initialize();
 </script>
 </body>

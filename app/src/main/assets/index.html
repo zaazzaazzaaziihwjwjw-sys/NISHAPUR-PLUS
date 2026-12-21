@@ -10,8 +10,22 @@
 body{margin:0;font-family:Tahoma,sans-serif;background:var(--app-bg,#f2f6fb);color:#17243a;text-align:center}
 header{background:linear-gradient(135deg,var(--header-color,#071d43),var(--primary-color,#1255a0));color:#fff;padding:22px 14px;position:relative;overflow:hidden}
 header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #70d8ff;border-radius:50%;opacity:.25;left:-75px;top:-125px}
-header h1{font-size:27px;margin:5px}
-header p{margin:7px 0 0;color:#d9efff}
+header h1{font-size:27px;margin:5px;min-height:1.55em;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;z-index:1;text-shadow:0 3px 14px #0005;transition:opacity .38s ease,transform .38s ease,color .4s ease;letter-spacing:.1px}
+header h1.brand-switching{opacity:0;transform:translateY(9px) scale(.97)}
+header h1:before,header h1:after{content:"✦";font-size:13px;color:#ffe7a3;text-shadow:0 0 12px currentColor;animation:brand-sparkle 2.4s ease-in-out infinite}
+header h1:after{animation-delay:1.2s}
+header p{margin:7px 0 0;color:#d9efff;position:relative;z-index:1}
+header:before{content:attr(data-season-mark);position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:76px;opacity:.13;filter:drop-shadow(0 0 14px #fff);pointer-events:none;animation:season-float 6s ease-in-out infinite}
+header[data-season="yalda"]{background:radial-gradient(circle at 85% 20%,#be3457 0,transparent 34%),linear-gradient(125deg,#310b20,#64142f 55%,#a51e42)}
+header[data-season="nowruz"]{background:radial-gradient(circle at 85% 15%,#41b98b 0,transparent 35%),linear-gradient(125deg,#064b40,#087d61 55%,#16a078)}
+header[data-season="ramadan"]{background:radial-gradient(circle at 85% 15%,#b99a54 0,transparent 32%),linear-gradient(125deg,#092b2a,#14594c 58%,#1b765e)}
+header[data-season="summer"]{background:radial-gradient(circle at 85% 15%,#ffe18a 0,transparent 35%),linear-gradient(125deg,#075477,#087eaa 58%,#16a6c0)}
+header[data-season="yalda"] h1:before,header[data-season="yalda"] h1:after{color:#ff9caf}
+header[data-season="nowruz"] h1:before,header[data-season="nowruz"] h1:after{color:#c6ffd9}
+header[data-season="ramadan"] h1:before,header[data-season="ramadan"] h1:after{color:#ffe5a0}
+header[data-season="summer"] h1:before,header[data-season="summer"] h1:after{color:#fff0a6}
+@keyframes brand-sparkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+@keyframes season-float{0%,100%{margin-top:-4px}50%{margin-top:5px}}
 main{padding:12px;max-width:720px;margin:auto}
 .card,.culture-section{background:#fff;padding:17px;margin:13px 0;border-radius:16px;box-shadow:0 3px 13px rgba(0,0,0,.065)}
 input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd7e5;border-radius:9px;font-size:15px;text-align:right;font-family:inherit}
@@ -80,7 +94,7 @@ footer{color:#718096;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>نیشابور پلاس</h1><p>شهر هوشمند، زندگی آسان‌تر</p></header>
+<header id="site-header"><h1 id="site-brand-title" aria-live="off">نیشابور پلاس</h1><p>شهر هوشمند، زندگی آسان‌تر</p></header>
 <main>
 <section id="home-page">
 <div class="card"><h2>به نیشابور پلاس خوش آمدید</h2><p>همراه هوشمند شهر فیروزه‌ای</p></div>\n<div id="seasonal-banner" class="seasonal-banner hidden" aria-live="polite"><div id="seasonal-art" class="seasonal-art">🌸 ✨ 🌿</div><img id="seasonal-image" class="hidden" alt="تصویر مناسبت"><h2 id="seasonal-title">عید نوروز مبارک</h2><p id="seasonal-subtitle">بهار، نو شدن و شادی در شهر فیروزه‌ای</p></div>
@@ -279,6 +293,33 @@ const THEME_DEFAULTS={
  summer:{title:"تابستانی پرنشاط",subtitle:"روزهایی روشن در شهر فیروزه‌ای نیشابور",art:"☀️ 🌻 💠 🍃",colors:{primary:"#087eaa",background:"#f0faff",header:"#075985",button:"#087eaa"}}
 };
 let activeThemeConfig=null;
+let brandCycleTimer=null;
+let brandShowingGreeting=false;
+function stopBrandCycle(){
+ if(brandCycleTimer!==null){clearTimeout(brandCycleTimer);brandCycleTimer=null}
+ const header=document.getElementById("site-header"),brand=document.getElementById("site-brand-title");
+ if(header){header.dataset.season="normal";header.dataset.seasonMark=""}
+ if(brand){brand.classList.remove("brand-switching");brand.textContent="نیشابور پلاس"}
+ brandShowingGreeting=false;
+}
+function startBrandCycle(themeName,greeting){
+ stopBrandCycle();
+ const header=document.getElementById("site-header"),brand=document.getElementById("site-brand-title");
+ if(!header||!brand||!greeting||themeName==="normal")return;
+ const marks={yalda:"🍉",nowruz:"🌸",ramadan:"🌙",summer:"☀️"};
+ header.dataset.season=themeName;header.dataset.seasonMark=marks[themeName]||"✦";
+ const swap=()=>{
+  brand.classList.add("brand-switching");
+  brandCycleTimer=setTimeout(()=>{
+   brandShowingGreeting=!brandShowingGreeting;
+   brand.textContent=brandShowingGreeting?greeting:"نیشابور پلاس";
+   brand.classList.remove("brand-switching");
+   brandCycleTimer=setTimeout(swap,brandShowingGreeting?3400:2600);
+  },380);
+ };
+ brand.textContent="نیشابور پلاس";
+ brandCycleTimer=setTimeout(swap,2600);
+}
 function themeSafeColor(v,fallback){return typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)?v:fallback}
 function themeText(id,value){const el=document.getElementById(id);if(el)el.textContent=value||""}
 function themeArt(name){return (THEME_DEFAULTS[name]||THEME_DEFAULTS.normal).art}
@@ -302,6 +343,7 @@ function applyGlobalTheme(config){
  if(url&&enabled){image.src=url;image.classList.remove("hidden");document.getElementById("seasonal-art").classList.add("hidden")}
  else{image.removeAttribute("src");image.classList.add("hidden");document.getElementById("seasonal-art").classList.remove("hidden")}
  banner.classList.toggle("hidden",!enabled||name==="normal");
+ startBrandCycle(enabled?name:"normal",enabled?(title||preset.title):"");
 }
 function fillThemeForm(c){
  const name=THEME_DEFAULTS[c.theme]?c.theme:"normal",preset=THEME_DEFAULTS[name],colors=c.colors||{};
